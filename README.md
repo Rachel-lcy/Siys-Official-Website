@@ -242,64 +242,6 @@ Every push to `main` updates the live site automatically.
 
 ---
 
-## Connecting Supabase
-
-This replaces demo mode with a real database and real logins. Do this after the requirements in [Open questions](#open-questions-for-siys) are confirmed.
-
-### 1. Create the project
-
-1. Create a project at [supabase.com](https://supabase.com). Choose the **Canada (Central)** region.
-2. Open **SQL Editor → New query**, paste all of `supabase/schema.sql`, and click **Run**.
-3. Check **Table Editor**. You should see: `cohorts`, `profiles`, `applications`, `volunteers`, `events`, `unit_progress`, `journal_entries`.
-
-### 2. What the schema sets up
-
-| Table             | Stores                                               |
-| ----------------- | ---------------------------------------------------- |
-| `cohorts`         | Each class and its class code                        |
-| `profiles`        | Each user's name and role (`student` or `staff`)     |
-| `applications`    | Program applications                                 |
-| `volunteers`      | Volunteer sign-ups                                   |
-| `events`          | Events                                               |
-| `unit_progress`   | Each student's worksheet answers and completed units |
-| `journal_entries` | Student journals                                     |
-
-Access rules (Row Level Security):
-
-- Anyone can **submit** an application or volunteer form, but only staff can **read** them.
-- Students can only see and change **their own** progress and journal.
-- Only staff can see class codes and manage events. Everyone can read events.
-- Youth under 18 must include a guardian contact, enforced by the database.
-
-### 3. Add the connection keys
-
-From **Project Settings → API**, copy the **Project URL** and the **publishable** (or **anon**) key. Create `.env.local` in the project root:
-
-```
-NEXT_PUBLIC_SUPABASE_URL=https://your-project.supabase.co
-NEXT_PUBLIC_SUPABASE_KEY=your-publishable-key
-```
-
-Add the same two variables in Vercel under **Settings → Environment Variables**.
-
-> **Never** use the `service_role` or `secret` key in this project. `.env.local` is already excluded from Git.
-
-### 4. Remaining code changes
-
-1. `npm install @supabase/supabase-js`
-2. Create `src/lib/supabase.js` with the Supabase client.
-3. Replace the functions in `src/lib/store.js` with Supabase queries. The pages use `useStore()` and `updateStore()`, so they do not need to change.
-4. Replace the demo login in `src/app/login/LoginForm.jsx` with Supabase Auth, and check the class code with the `check_class_code` database function.
-5. Redirect visitors who are not logged in away from `/dashboard` and `/student`, and allow only `staff` into `/dashboard`.
-6. Create the first staff account in **Authentication → Users**, then give it the staff role:
-
-```sql
-insert into profiles (id, full_name, role)
-values ('<user id from Authentication>', 'Staff Name', 'staff');
-```
-
----
-
 ## Privacy and youth safety
 
 Many SIYS participants are under 18.
@@ -309,18 +251,6 @@ Many SIYS participants are under 18.
 - Students can only see their own work. Staff access is limited to SIYS staff accounts.
 - Store data in Canada (Supabase Canada region).
 - Have SIYS confirm the privacy wording on the forms before launch.
-
----
-
-## Open questions for SIYS
-
-1. Do all students have an email address, or should they log in with first name and class code only?
-2. Should students' worksheets be saved to the database so staff can see them, or stay on the student's own device?
-3. Who uses the staff dashboard, and do they all need the same access?
-4. Should staff get an email when a new application arrives?
-5. Which donation platform does SIYS use?
-6. Is there existing data to import, such as Excel sheets or Microsoft Forms responses?
-7. Are the stats and youth stories on the homepage final?
 
 ---
 
