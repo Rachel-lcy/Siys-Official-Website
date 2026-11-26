@@ -1,14 +1,22 @@
+import Image from "next/image";
 import Link from "next/link";
 import { MobileMenu } from "./MobileMenu";
+import logoFull from "@/assets/brand/siys-logo-full.png";
+import logoIcon from "@/assets/brand/siys-icon.png";
+import logoIconLight from "@/assets/brand/siys-icon-light.png";
 
-export function Logo() {
+
+export function Logo({ variant = "compact" }) {
+  if (variant === "full") {
+    return (
+      <Link href="/" aria-label="Struggle Is Your Success, home" className="block shrink-0">
+        <Image src={logoFull} alt="SIYS, Struggle Is Your Success" priority className="h-11 w-auto md:h-16" />
+      </Link>
+    );
+  }
   return (
-    <Link href="/" className="flex items-center gap-2 font-bold tracking-tight">
-      <svg width="22" height="22" viewBox="0 0 64 64" aria-hidden="true">
-        <polygon points="12,19 22,8 42,8 52,19 32,57" fill="none" stroke="#231212" strokeWidth="5" strokeLinejoin="round" />
-        <polyline points="12,19 52,19" stroke="#231212" strokeWidth="5" />
-        <polyline points="28,19 32,8 36,19 32,57" fill="none" stroke="#29d3fc" strokeWidth="4" strokeLinejoin="round" />
-      </svg>
+    <Link href="/" className="flex items-center gap-2 font-black tracking-tight">
+      <Image src={logoIcon} alt="" className="h-7 w-auto" />
       <span>SIYS</span>
     </Link>
   );
@@ -22,11 +30,11 @@ export function Nav() {
     { href: "/#get-involved", label: "Get involved" },
   ];
   return (
-    <header className="relative flex items-center justify-between gap-6 px-6 py-5 md:px-10">
-      <Logo />
-      <nav aria-label="Main" className="hidden gap-10 text-sm md:flex">
+    <header className="relative flex items-center justify-between gap-6 px-6 py-5 after:absolute after:inset-x-6 after:bottom-0 after:h-px after:bg-ink/10 md:px-10 md:py-6 md:after:inset-x-10">
+      <Logo variant="full"/>
+      <nav aria-label="Main" className="hidden gap-10 text-[16px] font-medium md:flex">
         {links.map((l) => (
-          <Link key={l.label} href={l.href} className="hover:text-cyan-deep">
+          <Link key={l.label} href={l.href} className="transition-colors hover:text-purple">
             {l.label}
           </Link>
         ))}
@@ -34,7 +42,7 @@ export function Nav() {
       <div className="flex items-center gap-2">
         <Link
           href="/login"
-          className="rounded-full border border-ink px-5 py-2 text-sm font-medium hover:bg-ink hover:text-white max-[359px]:hidden"
+          className="rounded-full border border-ink px-5 py-2 text-[16px] font-medium hover:bg-ink hover:text-white max-[359px]:hidden"
         >
           Student login
         </Link>
@@ -77,7 +85,8 @@ export function Footer() {
     <footer className="mx-3 mb-3 rounded-[28px] bg-ink px-6 py-12 text-white/80 md:mx-6 md:px-12">
       <div className="grid gap-10 md:grid-cols-[1.4fr_1fr_1fr]">
         <div className="space-y-4">
-          <div className="text-white">
+          <div className="flex items-center gap-3 text-white">
+            <Image src={logoIconLight} alt="" className="h-11 w-auto" />
             <span className="text-2xl font-bold">Struggle Is Your Success</span>
           </div>
           <p className="max-w-md text-sm leading-relaxed">
@@ -102,7 +111,7 @@ export function Footer() {
         </div>
       </div>
       <p className="mt-12 border-t border-white/15 pt-6 text-xs text-white/50">
-        © 2026 Struggle Is Your Success. Design preview, content to be confirmed.
+        © 2026 Struggle Is Your Success.
       </p>
     </footer>
   );

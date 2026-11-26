@@ -69,7 +69,7 @@ export default function Home() {
           <Nav />
           <section className="px-6 pb-6 md:px-10">
             <div className="grid items-start gap-10 lg:grid-cols-[1.9fr_1fr]">
-              <div className="space-y-5 pt-4">
+              <div className="space-y-5 pt-8 md:pt-12">
                 <p className="inline-flex -rotate-2 items-center gap-2 rounded-full bg-purple px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-white">
                   <IconSpark width="14" height="14" /> Free for youth ages 14 to 25
                 </p>
@@ -80,7 +80,7 @@ export default function Home() {
               </div>
 
               {/* Hero photo: wide on phones and tablets, tall on desktop */}
-              <div className="relative z-10 lg:row-span-2 lg:pt-2">
+              <div className="relative z-10 lg:row-span-2 lg:pt-12">
                 <figure className="relative aspect-[4/3] overflow-hidden rounded-[28px] border-[6px] border-white bg-lilac shadow-[0_30px_60px_-30px_rgba(35,18,18,0.5)] sm:aspect-[16/10] lg:aspect-square">
                   <Image
                     src={heroImage}
@@ -96,7 +96,7 @@ export default function Home() {
                   <span className="grid h-6 w-6 place-items-center rounded-full bg-lime">✓</span> Mentor matched
                 </div>
                 <div className="absolute right-4 top-4 flex rotate-3 items-center gap-2 rounded-2xl bg-ink px-3 py-2 text-xs font-bold text-white lg:-right-3 lg:top-12">
-                  Pitch day · Feb 11
+                  Pitch day ready
                 </div>
               </div>
 
