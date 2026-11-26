@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { MobileMenu } from "./MobileMenu";
 
 export function Logo() {
   return (
@@ -21,7 +22,7 @@ export function Nav() {
     { href: "/#get-involved", label: "Get involved" },
   ];
   return (
-    <header className="flex items-center justify-between gap-6 px-6 py-5 md:px-10">
+    <header className="relative flex items-center justify-between gap-6 px-6 py-5 md:px-10">
       <Logo />
       <nav aria-label="Main" className="hidden gap-10 text-sm md:flex">
         {links.map((l) => (
@@ -30,12 +31,15 @@ export function Nav() {
           </Link>
         ))}
       </nav>
-      <Link
-        href="/login"
-        className="rounded-full border border-ink px-5 py-2 text-sm font-medium hover:bg-ink hover:text-white"
-      >
-        Student login
-      </Link>
+      <div className="flex items-center gap-2">
+        <Link
+          href="/login"
+          className="rounded-full border border-ink px-5 py-2 text-sm font-medium hover:bg-ink hover:text-white max-[359px]:hidden"
+        >
+          Student login
+        </Link>
+        <MobileMenu links={links} />
+      </div>
     </header>
   );
 }

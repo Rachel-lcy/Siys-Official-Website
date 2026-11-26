@@ -11,7 +11,7 @@ The site has four parts:
 
 > **Status: design preview (demo mode).** Everything works end to end in the browser, but no database is connected yet. See [Demo mode](#demo-mode) and [Connecting Supabase](#connecting-supabase).
 
-**Live preview:** _add the Vercel link here_
+**Live preview:** https://siys-official-website.vercel.app/
 
 ---
 
@@ -34,13 +34,13 @@ The site has four parts:
 
 ## Tech stack
 
-| Part | Tool |
-| --- | --- |
-| Framework | [Next.js](https://nextjs.org) 16 (App Router), JavaScript |
-| Styling | [Tailwind CSS](https://tailwindcss.com) 4 |
-| Font | [Satoshi](https://www.fontshare.com/fonts/satoshi) from Fontshare (free) |
-| Hosting | [Vercel](https://vercel.com) |
-| Database and login (planned) | [Supabase](https://supabase.com) |
+| Part                         | Tool                                                                     |
+| ---------------------------- | ------------------------------------------------------------------------ |
+| Framework                    | [Next.js](https://nextjs.org) 16 (App Router), JavaScript                |
+| Styling                      | [Tailwind CSS](https://tailwindcss.com) 4                                |
+| Font                         | [Satoshi](https://www.fontshare.com/fonts/satoshi) from Fontshare (free) |
+| Hosting                      | [Vercel](https://vercel.com)                                             |
+| Database and login (planned) | [Supabase](https://supabase.com)                                         |
 
 ---
 
@@ -67,37 +67,37 @@ npm run lint     # check the code for common mistakes
 
 ### Public
 
-| Page | URL | What it does |
-| --- | --- | --- |
-| Homepage | `/` | Hero, impact numbers, Dream It · Plan It · Build It, youth stories, why SIYS, partner logos, get involved |
-| Program application | `/apply` | Application form. Asks for a parent or guardian contact if the applicant is under 18 |
-| Volunteer sign-up | `/volunteer` | Mentor, facilitator and pitch judge sign-up |
+| Page                | URL          | What it does                                                                                              |
+| ------------------- | ------------ | --------------------------------------------------------------------------------------------------------- |
+| Homepage            | `/`          | Hero, impact numbers, Dream It · Plan It · Build It, youth stories, why SIYS, partner logos, get involved |
+| Program application | `/apply`     | Application form. Asks for a parent or guardian contact if the applicant is under 18                      |
+| Volunteer sign-up   | `/volunteer` | Mentor, facilitator and pitch judge sign-up                                                               |
 
 ### Login
 
-| Page | URL | Goes to |
-| --- | --- | --- |
-| Student login | `/login` | Student area. Needs email, password and a **class code** from the SIYS facilitator |
-| Staff login | `/login/staff` | Staff dashboard. Email and password |
+| Page          | URL            | Goes to                                                                            |
+| ------------- | -------------- | ---------------------------------------------------------------------------------- |
+| Student login | `/login`       | Student area. Needs email, password and a **class code** from the SIYS facilitator |
+| Staff login   | `/login/staff` | Staff dashboard. Email and password                                                |
 
 ### Staff dashboard
 
-| Page | URL | What staff can do |
-| --- | --- | --- |
-| Overview | `/dashboard` | New applications, active students, volunteers, upcoming events |
+| Page         | URL                       | What staff can do                                                                     |
+| ------------ | ------------------------- | ------------------------------------------------------------------------------------- |
+| Overview     | `/dashboard`              | New applications, active students, volunteers, upcoming events                        |
 | Applications | `/dashboard/applications` | Search, filter by status, view details, mark reviewing, accept or decline, export CSV |
-| Volunteers | `/dashboard/volunteers` | Review and approve volunteers |
-| Students | `/dashboard/students` | See each student's progress, add student accounts |
-| Events | `/dashboard/events` | Add and delete events |
+| Volunteers   | `/dashboard/volunteers`   | Review and approve volunteers                                                         |
+| Students     | `/dashboard/students`     | See each student's progress, add student accounts                                     |
+| Events       | `/dashboard/events`       | Add and delete events                                                                 |
 
 ### Student area
 
-| Page | URL | What students can do |
-| --- | --- | --- |
-| Student home | `/student` | Progress, this week's unit, mentor, upcoming events |
-| Units | `/student/units` | All 5 units with their status |
-| Unit | `/student/units/1` to `/student/units/5` | Read the lesson, answer the worksheet, mark the unit complete |
-| Journal | `/student/journal` | Write and read journal entries |
+| Page         | URL                                      | What students can do                                          |
+| ------------ | ---------------------------------------- | ------------------------------------------------------------- |
+| Student home | `/student`                               | Progress, this week's unit, mentor, upcoming events           |
+| Units        | `/student/units`                         | All 5 units with their status                                 |
+| Unit         | `/student/units/1` to `/student/units/5` | Read the lesson, answer the worksheet, mark the unit complete |
+| Journal      | `/student/journal`                       | Write and read journal entries                                |
 
 ---
 
@@ -105,13 +105,13 @@ npm run lint     # check the code for common mistakes
 
 No database is connected yet, so the site runs on sample data saved in the browser.
 
-| What | How it works now |
-| --- | --- |
-| Data | Sample data from `src/lib/store.js`, saved in the browser's localStorage |
-| Forms | A form submitted on `/apply` or `/volunteer` appears in the staff dashboard **in the same browser** |
-| Student login | Any email and password, with class code **`DREAM27`** |
-| Staff login | Any email and password |
-| Reset | Click **Reset demo data** at the bottom of the dashboard sidebar |
+| What          | How it works now                                                                                    |
+| ------------- | --------------------------------------------------------------------------------------------------- |
+| Data          | Sample data from `src/lib/store.js`, saved in the browser's localStorage                            |
+| Forms         | A form submitted on `/apply` or `/volunteer` appears in the staff dashboard **in the same browser** |
+| Student login | Any email and password, with class code **`DREAM27`**                                               |
+| Staff login   | Any email and password                                                                              |
+| Reset         | Click **Reset demo data** at the bottom of the dashboard sidebar                                    |
 
 **Limits of demo mode:** data is not shared between devices or people, and the dashboard and student pages are not password protected. Do not enter real personal information.
 
@@ -164,17 +164,17 @@ siys-website/
 
 ## Editing content
 
-| To change | Edit this file |
-| --- | --- |
-| Homepage text, impact numbers, stages, youth stories | `src/app/page.jsx` (content lists are at the top of the file) |
-| Hero photo | Replace `src/assets/hero-mentoring.jpg` with a new photo **using the same file name** |
-| Partner list | `src/lib/partners.js` |
-| Partner logos | Add files to `public/partners/` named after the partner's `slug`, for example `telus.png` |
-| Curriculum units and worksheet questions | `src/lib/units.js` |
-| Footer and land acknowledgement | `src/components/Shared.jsx` |
-| Colours and fonts | `src/app/globals.css` |
-| Sample dashboard data | `seed` in `src/lib/store.js` |
-| Demo class code | `DEMO_CLASS_CODE` in `src/app/login/LoginForm.jsx` |
+| To change                                            | Edit this file                                                                            |
+| ---------------------------------------------------- | ----------------------------------------------------------------------------------------- |
+| Homepage text, impact numbers, stages, youth stories | `src/app/page.jsx` (content lists are at the top of the file)                             |
+| Hero photo                                           | Replace `src/assets/hero-mentoring.jpg` with a new photo **using the same file name**     |
+| Partner list                                         | `src/lib/partners.js`                                                                     |
+| Partner logos                                        | Add files to `public/partners/` named after the partner's `slug`, for example `telus.png` |
+| Curriculum units and worksheet questions             | `src/lib/units.js`                                                                        |
+| Footer and land acknowledgement                      | `src/components/Shared.jsx`                                                               |
+| Colours and fonts                                    | `src/app/globals.css`                                                                     |
+| Sample dashboard data                                | `seed` in `src/lib/store.js`                                                              |
+| Demo class code                                      | `DEMO_CLASS_CODE` in `src/app/login/LoginForm.jsx`                                        |
 
 ### Partner logos
 
@@ -192,16 +192,16 @@ Style: **Editorial modern with vibrant accents.** Bold uppercase headlines paire
 
 ### Colours
 
-| Name | Hex | Used for |
-| --- | --- | --- |
-| Deep espresso | `#231212` | Text, dark sections, footer |
-| Creative purple | `#7455E8` | Brand accent, main buttons |
-| Deep purple | `#5A3FD6` | Purple text on light backgrounds, button hover |
-| Lilac | `#E3E2F7` | Hero panel, Dream It |
-| Sky | `#DDF4FA` | Plan It, information blocks |
-| Lime | `#E5F2C5` | Creativity highlights |
-| Peach | `#FFE2CF` | Build It, action and growth |
-| Warm white | `#F8F6F2` | Section backgrounds |
+| Name            | Hex       | Used for                                       |
+| --------------- | --------- | ---------------------------------------------- |
+| Deep espresso   | `#231212` | Text, dark sections, footer                    |
+| Creative purple | `#7455E8` | Brand accent, main buttons                     |
+| Deep purple     | `#5A3FD6` | Purple text on light backgrounds, button hover |
+| Lilac           | `#E3E2F7` | Hero panel, Dream It                           |
+| Sky             | `#DDF4FA` | Plan It, information blocks                    |
+| Lime            | `#E5F2C5` | Creativity highlights                          |
+| Peach           | `#FFE2CF` | Build It, action and growth                    |
+| Warm white      | `#F8F6F2` | Section backgrounds                            |
 
 All text and background pairs used on the site meet WCAG AA contrast.
 
@@ -254,15 +254,15 @@ This replaces demo mode with a real database and real logins. Do this after the 
 
 ### 2. What the schema sets up
 
-| Table | Stores |
-| --- | --- |
-| `cohorts` | Each class and its class code |
-| `profiles` | Each user's name and role (`student` or `staff`) |
-| `applications` | Program applications |
-| `volunteers` | Volunteer sign-ups |
-| `events` | Events |
-| `unit_progress` | Each student's worksheet answers and completed units |
-| `journal_entries` | Student journals |
+| Table             | Stores                                               |
+| ----------------- | ---------------------------------------------------- |
+| `cohorts`         | Each class and its class code                        |
+| `profiles`        | Each user's name and role (`student` or `staff`)     |
+| `applications`    | Program applications                                 |
+| `volunteers`      | Volunteer sign-ups                                   |
+| `events`          | Events                                               |
+| `unit_progress`   | Each student's worksheet answers and completed units |
+| `journal_entries` | Student journals                                     |
 
 Access rules (Row Level Security):
 
@@ -309,22 +309,6 @@ Many SIYS participants are under 18.
 - Students can only see their own work. Staff access is limited to SIYS staff accounts.
 - Store data in Canada (Supabase Canada region).
 - Have SIYS confirm the privacy wording on the forms before launch.
-
----
-
-## Before launch checklist
-
-- [ ] Confirm the impact numbers (650+, 450+, 45+) with SIYS
-- [ ] Confirm the youth stories are real and approved, and add photos with consent
-- [ ] Add the SIYS logo
-- [ ] Add the remaining partner logos and confirm the full partner list
-- [ ] Replace the hero photo with an SIYS photo if available
-- [ ] Connect Supabase and remove demo mode
-- [ ] Protect the staff dashboard and student area
-- [ ] Connect the Donate button to SIYS's donation platform
-- [ ] Add a privacy policy page
-- [ ] Remove the "Demo" notes from the login page and dashboard
-- [ ] Test on phones, tablets and desktop
 
 ---
 
