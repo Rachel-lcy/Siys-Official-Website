@@ -45,7 +45,7 @@ export function VolunteerForm() {
   }
 
   return (
-    <form onSubmit={submit} noValidate className="space-y-5">
+    <form onSubmit={submit} noValidate className="space-y-5 ">
       <h2 className="text-2xl font-bold">Volunteer sign-up</h2>
       <div className="grid gap-5 sm:grid-cols-2">
         <Field label="Full name" error={errors.name}>

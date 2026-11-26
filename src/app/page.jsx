@@ -1,9 +1,14 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Footer, Nav, SectionTitle, Squiggle } from "@/components/Shared";
-import heroImage from "@/assets/hero-mentoring.jpg";
+import heroImage from "@/assets/hero.webp";
 import { PartnerWall } from "@/components/PartnerWall";
-import { ArtBuild, ArtDream, ArtPlan, IconArrow, IconCap, IconHandshake, IconHeart, IconSpark, IconUsers } from "@/components/Icons";
+import { IconArrow, IconCap, IconHandshake, IconHeart, IconSpark, IconUsers } from "@/components/Icons";
+import dreamImage from "@/assets/program/dream.webp";
+import planImage from "@/assets/program/plan.webp";
+import buildImage from "@/assets/program/build.webp";
+
+import { VideoSection } from "@/components/VideoSection";
 
 // ---- Content (edit text here) ----
 
@@ -19,24 +24,30 @@ const stages = [
     name: "Dream it",
     weeks: "Weeks 1 to 2",
     text: "Find your strengths, turn lived experience into insight, and shape an idea with your mentor.",
+    image:dreamImage,
     tone: "bg-lilac",
-    Art: ArtDream,
+    alt: "A SIYS facilitator leading a workshop with youth around a table",
+    position: "object-center",
   },
   {
     step: "02",
     name: "Plan it",
     weeks: "Weeks 3 to 4",
     text: "Budgeting, pricing, a one-page lean canvas, and your brand: values, colours, logo and tagline.",
+    image:planImage,
     tone: "bg-sky",
-    Art: ArtPlan,
+    alt: "A group of SIYS youth, mentors and community members smiling together",
+    position: "object-center",
   },
   {
     step: "03",
     name: "Build it",
     weeks: "Week 5",
     text: "Pitch to community judges and celebrate at the Entrepreneurial Graduation Ceremony.",
+    image:buildImage,
     tone: "bg-peach",
-    Art: ArtBuild,
+    alt: "A young woman pitching her venture, Fair & Care, at a SIYS showcase",
+    position: "object-[70%_center]",
   },
 ];
 
@@ -171,14 +182,23 @@ export default function Home() {
         </div>
 
         <ol className="mt-14 grid gap-4 md:grid-cols-3 md:gap-6">
-          {stages.map(({ step, name, weeks, text, tone, Art }, i) => (
+          {stages.map(({ step, name, weeks, text, tone, image, alt, position }, i) => (
             <li key={step} className="relative">
               <article className={`lift flex h-full flex-col gap-6 rounded-[28px] p-6 text-ink ${tone}`}>
                 <div className="flex items-center justify-between">
                   <span className="grid h-11 w-11 place-items-center rounded-full bg-ink text-sm font-black text-white">{step}</span>
                   <span className="rounded-full bg-white/70 px-3 py-1 text-xs font-bold uppercase tracking-wider">{weeks}</span>
                 </div>
-                <Art />
+                 <div className="relative aspect-[4/3] overflow-hidden rounded-[20px]">
+                  <Image
+                    src={image}
+                    alt={alt}
+                    fill
+                    placeholder="blur"
+                    sizes="(min-width: 768px) 30vw, 100vw"
+                    className={`object-cover ${position}`}
+                  />
+                </div>
                 <div className="space-y-2">
                   <h3 className="headline text-4xl">{name}</h3>
                   <p className="text-sm leading-relaxed text-ink-soft">{text}</p>
@@ -194,6 +214,7 @@ export default function Home() {
         </ol>
         <p className="mt-8 text-center text-sm text-white/60">Graduates join the SIYS alumni network and ongoing mentorship.</p>
       </section>
+      <VideoSection />
 
       {/* 04 COMMUNITY */}
       <section id="stories" className="reveal mx-3 mt-3 overflow-hidden rounded-[28px] bg-paper px-6 py-16 md:mx-6 md:px-10">
@@ -235,6 +256,7 @@ export default function Home() {
           ))}
         </div>
       </section>
+
 
       {/* 05 WHY SIYS */}
       <section id="why" className="reveal mx-3 mt-3 rounded-[28px] bg-white px-3 py-14 md:mx-6 md:px-4">
