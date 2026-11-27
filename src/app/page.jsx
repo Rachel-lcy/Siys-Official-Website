@@ -10,6 +10,7 @@ import buildImage from "@/assets/program/build.webp";
 import { VideoSection } from "@/components/VideoSection";
 import { DeliveryPartners } from "@/components/DeliveryPartners";
 import { PressStrip } from "@/components/PressStrip";
+import { FounderStory } from "@/components/FounderStory";
 
 // ---- Content (edit text here) ----
 
@@ -143,6 +144,7 @@ export default function Home() {
       {/* 01b AS SEEN ON */}
       <PressStrip />
 
+
       {/* 02 IMPACT */}
       <section aria-labelledby="impact" className="reveal mx-3  rounded-[28px] bg-white px-3 py-14 md:mx-6 md:px-4">
         <h2 id="impact" className="sr-only">Our impact</h2>
@@ -167,6 +169,9 @@ export default function Home() {
           ))}
         </div>
       </section>
+
+      {/* 02b FOUNDER STORY */}
+      <FounderStory />
 
       {/* 03 DREAM PLAN BUILD */}
       <section id="program" className="reveal mx-3 mt-3 rounded-[28px] bg-ink px-6 py-16 text-white md:mx-6 md:px-10 md:py-20">

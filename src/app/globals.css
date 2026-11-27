@@ -90,11 +90,22 @@ body {
   }
 }
 
+/* Endless scrolling text band */
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.marquee {
+  animation: marquee 40s linear infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
   .float,
+  .marquee,
   .reveal {
     animation: none;
   }
