@@ -7,9 +7,9 @@ import { IconArrow, IconCap, IconHandshake, IconHeart, IconSpark, IconUsers } fr
 import dreamImage from "@/assets/program/dream.webp";
 import planImage from "@/assets/program/plan.webp";
 import buildImage from "@/assets/program/build.webp";
-
 import { VideoSection } from "@/components/VideoSection";
 import { DeliveryPartners } from "@/components/DeliveryPartners";
+import { PressStrip } from "@/components/PressStrip";
 
 // ---- Content (edit text here) ----
 
@@ -140,8 +140,11 @@ export default function Home() {
         </div>
       </div>
 
+      {/* 01b AS SEEN ON */}
+      <PressStrip />
+
       {/* 02 IMPACT */}
-      <section aria-labelledby="impact" className="reveal mx-3 mt-3 rounded-[28px] bg-white px-3 py-14 md:mx-6 md:px-4">
+      <section aria-labelledby="impact" className="reveal mx-3  rounded-[28px] bg-white px-3 py-14 md:mx-6 md:px-4">
         <h2 id="impact" className="sr-only">Our impact</h2>
         <div className="grid gap-3 md:grid-cols-3">
           {stats.map(({ value, label, note, tone, Icon }) => (
