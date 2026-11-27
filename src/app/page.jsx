@@ -176,7 +176,7 @@ export default function Home() {
       {/* 03 DREAM PLAN BUILD */}
       <section id="program" className="reveal mx-3 mt-3 rounded-[28px] bg-ink px-6 py-16 text-white md:mx-6 md:px-10 md:py-20">
         <div className="flex flex-wrap items-end justify-between gap-8">
-          <h2 className="text-5xl md:text-7xl">
+          <h2 className="text-4xl md:text-7xl">
             <span className="headline block">Dream it. Plan it.</span>
             <span className="headline-italic block text-lilac">build it.</span>
           </h2>
