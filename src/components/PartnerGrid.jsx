@@ -10,14 +10,17 @@ export function PartnerGrid({ items }) {
 
   return (
     <div>
-      <div className="flex flex-wrap items-end justify-between gap-4">
+      <div className="flex flex-wrap items-end justify-between gap-6">
         <div>
           <p className="text-xs font-bold uppercase tracking-widest text-ink-soft">Funders and community partners</p>
-          <p className="mt-2 text-2xl">
-            <span className="font-black">Organizations that</span>{" "}
-            <span className="headline-italic">stand behind our youth</span>
-          </p>
+          <h2 className="mt-3 text-4xl md:text-5xl">
+            <span className="headline block">Organizations that</span>
+            <span className="headline-italic block">stand behind our youth</span>
+          </h2>
         </div>
+        <p className="max-w-sm text-sm leading-relaxed text-ink-soft md:text-right">
+          Corporate leaders, public institutions and foundations who fund, mentor and open doors for SIYS youth.
+        </p>
       </div>
 
       <ul className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">

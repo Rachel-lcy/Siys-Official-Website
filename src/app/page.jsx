@@ -9,6 +9,7 @@ import planImage from "@/assets/program/plan.webp";
 import buildImage from "@/assets/program/build.webp";
 
 import { VideoSection } from "@/components/VideoSection";
+import { DeliveryPartners } from "@/components/DeliveryPartners";
 
 // ---- Content (edit text here) ----
 
@@ -303,6 +304,10 @@ export default function Home() {
               <p className="mt-2 text-sm text-ink-soft">Financial literacy, pitching, conflict resolution and civic leadership.</p>
             </div>
           </article>
+        </div>
+
+        <div className="px-3 pt-14 md:px-6 md:pt-28">
+          <DeliveryPartners />
         </div>
 
         <div className="px-3 pt-14 md:px-6">
