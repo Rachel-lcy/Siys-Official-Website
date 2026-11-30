@@ -12,6 +12,7 @@ import { FounderStory } from "@/components/FounderStory";
 import { VideoSection } from "@/components/VideoSection";
 import { IconArrow, IconCap, IconHandshake, IconHeart, IconSpark, IconUsers } from "@/components/Icons";
 import { Testimonials } from "@/components/Testimonials";
+import highFiveImage from "@/assets/photos/mentor-high-five.webp";
 
 
 
@@ -308,58 +309,91 @@ export default function Home() {
       </section>
 
       {/* 06 GET INVOLVED */}
-      <section id="get-involved" className="reveal mx-3 my-3 rounded-[28px] bg-spark px-6 py-16 md:mx-6 md:px-10">
+      <section id="get-involved" className="reveal mx-3 my-3 rounded-[28px] bg-paper px-6 py-16 md:mx-6 md:px-10">
         <div className="relative">
           <SectionTitle bold="Your next chapter" italic="starts here" />
           <HandNote flip color="text-ink" className="absolute -bottom-14 left-[19rem] hidden rotate-3 md:block md:left-[22rem]">
             your turn
           </HandNote>
         </div>
-        <div className="mt-12 grid gap-4 lg:grid-cols-[1.5fr_1fr_1fr]">
-          <Link href="/apply" className="lift group relative flex min-h-80 flex-col justify-between overflow-hidden rounded-[28px] bg-ink p-8 text-white">
-            <div aria-hidden="true" className="absolute -right-16 -top-16 h-56 w-56 rounded-full bg-purple/40" />
-            <div className="relative">
-              <p className="text-xs font-bold uppercase tracking-wider text-spark">Youth 14 to 25</p>
-              <h3 className="mt-4 text-5xl">
-                <span className="headline block">Join a</span>
-                <span className="headline-italic block">program</span>
-              </h3>
-              <p className="mt-3 max-w-sm text-white/75">Apply for the next free 5-week cohort.</p>
+        <div className="mt-12 grid gap-4 lg:grid-cols-[1.6fr_1fr]">
+          {/* Main action: the biggest, darkest card with a real photo */}
+          <Link
+            href="/apply"
+            className="lift group relative grid overflow-hidden rounded-[28px] bg-ink text-white md:grid-cols-[1fr_1.1fr] lg:min-h-[28rem]"
+          >
+            <div className="relative flex flex-col justify-between gap-10 p-8 md:p-10">
+              <div>
+                <p className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1.5 text-xs font-bold uppercase tracking-wider text-spark">
+                  <span className="h-2 w-2 rounded-full bg-spark" /> Youth 14 to 25
+                </p>
+                <h3 className="mt-6 text-5xl md:text-6xl">
+                  <span className="headline block">Join a</span>
+                  <span className="headline-italic block text-spark">program</span>
+                </h3>
+                <p className="mt-4 max-w-xs leading-relaxed text-white/75">
+                  Apply for the next free 5-week cohort and get matched with a mentor.
+                </p>
+              </div>
+              <div className="space-y-4">
+                <span className="inline-flex items-center gap-3 rounded-full bg-spark px-8 py-4 text-base font-bold text-ink transition-colors group-hover:bg-white">
+                  Apply now <IconArrow />
+                </span>
+                <p className="text-sm text-white/60">5 weeks · Mentor matched · Pitch day</p>
+              </div>
             </div>
-            <span className="relative inline-flex items-center gap-2 self-start rounded-full bg-purple px-7 py-3.5 text-sm font-bold transition-colors group-hover:bg-white group-hover:text-ink">
-              Apply now <IconArrow />
-            </span>
-          </Link>
-
-          <Link href="/volunteer" className="lift group flex min-h-80 flex-col justify-between rounded-[28px] bg-white p-7">
-            <span className="grid h-12 w-12 place-items-center rounded-full bg-sky">
-              <IconHandshake />
-            </span>
-            <div>
-              <p className="text-xs font-bold uppercase tracking-wider text-ink-soft">Professionals</p>
-              <h3 className="mt-2 text-2xl font-black">Become a mentor</h3>
-              <p className="mt-2 text-sm text-ink-soft">Share your experience with a young founder.</p>
-              <span className="mt-5 inline-flex items-center gap-2 text-sm font-bold underline underline-offset-4">
-                Volunteer <IconArrow />
+            <div className="relative min-h-60 overflow-hidden md:min-h-full">
+              <Image
+                src={highFiveImage}
+                alt="SIYS founder Moose Abdel high-fiving a young participant at a SIYS event"
+                fill
+                placeholder="blur"
+                sizes="(min-width: 1024px) 28vw, (min-width: 768px) 45vw, 100vw"
+                className="object-cover object-center transition-transform duration-700 group-hover:scale-105"
+              />
+              {/* Fade the photo into the dark card */}
+              <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-ink/60 via-transparent to-transparent md:bg-[linear-gradient(to_right,var(--color-ink)_0%,transparent_10%)]" />
+              <span className="absolute right-4 top-4 rotate-3 rounded-2xl bg-white px-3 py-2 text-xs font-bold text-ink">
+                Free to join
               </span>
             </div>
           </Link>
 
-          <Link href="/#get-involved" className="lift group flex min-h-80 flex-col justify-between rounded-[28px] bg-white p-7">
-            <span className="grid h-12 w-12 place-items-center rounded-full bg-peach">
-              <IconHeart />
-            </span>
-            <div>
-              <p className="text-xs font-bold uppercase tracking-wider text-ink-soft">Supporters</p>
-              <h3 className="mt-2 text-2xl font-black">Support youth</h3>
-              <p className="mt-2 text-sm text-ink-soft">Fund supplies, transit and pitch awards.</p>
-              <span className="mt-5 inline-flex items-center gap-2 text-sm font-bold underline underline-offset-4">
-                Donate <IconArrow />
+          {/* Secondary actions: two smaller cards stacked on the right */}
+          <div className="grid gap-4">
+            <Link href="/volunteer" className="lift group relative flex items-center gap-5 overflow-hidden rounded-[28px] bg-sky p-6 md:p-7">
+              <span className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-white max-sm:hidden">
+                <IconHandshake />
               </span>
-            </div>
-          </Link>
+              <div className="min-w-0 flex-1">
+                <p className="text-xs font-bold uppercase tracking-wider text-[#075e77]">Professionals</p>
+                <h3 className="mt-1 text-xl font-black md:text-2xl">Become a mentor</h3>
+                <p className="mt-1 text-sm text-ink-soft">Share your experience with a young founder.</p>
+              </div>
+              <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-ink text-white transition-transform group-hover:translate-x-1">
+                <IconArrow />
+                <span className="sr-only">Volunteer</span>
+              </span>
+            </Link>
+
+            <Link href="/#get-involved" className="lift group relative flex items-center gap-5 overflow-hidden rounded-[28px] bg-peach p-6 md:p-7">
+              <span className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-white max-sm:hidden">
+                <IconHeart />
+              </span>
+              <div className="min-w-0 flex-1">
+                <p className="text-xs font-bold uppercase tracking-wider text-[#a13f0e]">Supporters</p>
+                <h3 className="mt-1 text-xl font-black md:text-2xl">Support youth</h3>
+                <p className="mt-1 text-sm text-ink-soft">Fund supplies, transit and pitch awards.</p>
+              </div>
+              <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-ink text-white transition-transform group-hover:translate-x-1">
+                <IconArrow />
+                <span className="sr-only">Donate</span>
+              </span>
+            </Link>
+          </div>
         </div>
       </section>
+
 
       <Footer />
     </>

@@ -9,10 +9,10 @@
   --color-mist: #f4f4f4;
 
   /* Brand */
-  --color-purple: #5B2EFF; /* Creative purple: brand accent, main buttons */
-  --color-purple-deep: #5a3fd6; /* Purple for small text on light backgrounds */
-  --color-lilac: #e3e2f7;
-  --color-lilac-deep: #c9c6ee;
+  --color-purple: #5b2eff; /* Electric violet: brand accent, main buttons */
+  --color-purple-deep: #4a1fe0; /* Purple for small text on light backgrounds */
+  --color-lilac: #e6e0ff;
+  --color-lilac-deep: #cbbfff;
 
   /* Supporting colours for variety */
   --color-sky: #ddf4fa; /* Information */
@@ -20,6 +20,7 @@
   --color-peach: #ffe2cf; /* Action and growth */
   --color-cyan: #29d3fc;
   --color-cyan-deep: #0b7fa0;
+  --color-spark: #ffc83d;
 
   --font-sans: "Satoshi", ui-sans-serif, system-ui, sans-serif;
 }

@@ -64,7 +64,7 @@ export function ArtDream() {
       <circle cx="80" cy="50" r="38" fill="#ffffff" opacity="0.55" />
       <path d="M80 22c-15 0-26 11-26 25 0 9 5 15 10 20 3 3 4 6 4 10h24c0-4 1-7 4-10 5-5 10-11 10-20 0-14-11-25-26-25z" fill="#ffffff" stroke="#231212" strokeWidth="3" strokeLinejoin="round" />
       <path d="M70 84h20M72 92h16" stroke="#231212" strokeWidth="3" strokeLinecap="round" />
-      <path d="M74 60l6-12 6 12" fill="none" stroke="#7455e8" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M74 60l6-12 6 12" fill="none" stroke="#5b2eff" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
       <path d="M30 30l-8-6M130 30l8-6M26 56h-10M134 56h10M36 82l-7 6M124 82l7 6" stroke="#231212" strokeWidth="3" strokeLinecap="round" />
     </svg>
   );

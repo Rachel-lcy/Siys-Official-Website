@@ -79,7 +79,7 @@ function PartnerCard({ p }) {
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={p.logo} alt={p.fullName} className="h-10 w-auto max-w-40 object-contain" />
           </div>
-          <span className="font-mono text-xs tracking-widest text-white/40">{p.id}</span>
+          <span className="font-mono text-xs tracking-widest text-white/60">{p.id}</span>
         </div>
 
         <p className={`mt-7 font-mono text-xs uppercase tracking-[0.2em] ${p.style.text}`}>{p.focus}</p>
