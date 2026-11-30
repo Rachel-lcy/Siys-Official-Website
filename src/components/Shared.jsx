@@ -5,12 +5,14 @@ import logoFull from "@/assets/brand/siys-logo-full.png";
 import logoIcon from "@/assets/brand/siys-icon.png";
 import logoIconLight from "@/assets/brand/siys-icon-light.png";
 
-
+// Brand logo.
+// variant="full": diamond + SIYS + "Struggle Is Your Success" (website header)
+// default: diamond + SIYS (login, dashboard, student area)
 export function Logo({ variant = "compact" }) {
   if (variant === "full") {
     return (
       <Link href="/" aria-label="Struggle Is Your Success, home" className="block shrink-0">
-        <Image src={logoFull} alt="SIYS, Struggle Is Your Success" priority className="h-11 w-auto md:h-16" />
+        <Image src={logoFull} alt="SIYS, Struggle Is Your Success" priority className="h-12 w-auto md:h-16" />
       </Link>
     );
   }
@@ -31,10 +33,10 @@ export function Nav() {
   ];
   return (
     <header className="relative flex items-center justify-between gap-6 px-6 py-5 after:absolute after:inset-x-6 after:bottom-0 after:h-px after:bg-ink/10 md:px-10 md:py-6 md:after:inset-x-10">
-      <Logo variant="full"/>
-      <nav aria-label="Main" className="hidden gap-10 text-[16px] font-medium md:flex">
+      <Logo variant="full" />
+      <nav aria-label="Main" className="hidden gap-10 text-sm md:flex">
         {links.map((l) => (
-          <Link key={l.label} href={l.href} className="transition-colors hover:text-purple">
+          <Link key={l.label} href={l.href} className="hover:text-cyan-deep">
             {l.label}
           </Link>
         ))}
@@ -42,7 +44,7 @@ export function Nav() {
       <div className="flex items-center gap-2">
         <Link
           href="/login"
-          className="rounded-full border border-ink px-5 py-2 text-[16px] font-medium hover:bg-ink hover:text-white max-[359px]:hidden"
+          className="rounded-full border border-ink px-5 py-2 text-sm font-medium hover:bg-ink hover:text-white max-[359px]:hidden"
         >
           Student login
         </Link>
@@ -114,5 +116,29 @@ export function Footer() {
         © 2026 Struggle Is Your Success.
       </p>
     </footer>
+  );
+}
+
+// A short handwritten note with a curved arrow. Decorative, so screen readers skip it.
+// flip: arrow curls to the left instead of the right.
+export function HandNote({ children, className = "", color = "text-purple-deep", flip = false }) {
+  return (
+    <div aria-hidden="true" className={`pointer-events-none select-none font-hand ${color} ${className}`}>
+      <span className="block text-2xl leading-none md:text-[1.7rem]">{children}</span>
+      <svg
+        viewBox="0 0 60 44"
+        width="60"
+        height="44"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2.4"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        className={`mt-1 ${flip ? "-scale-x-100" : "ml-8"}`}
+      >
+        <path d="M6 4c4 16 18 28 44 32" />
+        <path d="M41 28l9 8-11 3" />
+      </svg>
+    </div>
   );
 }

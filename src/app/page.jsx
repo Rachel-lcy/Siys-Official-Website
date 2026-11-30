@@ -1,21 +1,22 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Footer, Nav, SectionTitle, Squiggle } from "@/components/Shared";
-import heroImage from "@/assets/hero.webp";
-import { PartnerWall } from "@/components/PartnerWall";
-import { IconArrow, IconCap, IconHandshake, IconHeart, IconSpark, IconUsers } from "@/components/Icons";
+import { Footer, Nav, SectionTitle, Squiggle, HandNote } from "@/components/Shared";
+import heroImage from "@/assets/hero-mentoring.jpg";
 import dreamImage from "@/assets/program/dream.webp";
 import planImage from "@/assets/program/plan.webp";
 import buildImage from "@/assets/program/build.webp";
-import { VideoSection } from "@/components/VideoSection";
+import { PartnerWall } from "@/components/PartnerWall";
 import { DeliveryPartners } from "@/components/DeliveryPartners";
 import { PressStrip } from "@/components/PressStrip";
 import { FounderStory } from "@/components/FounderStory";
+import { VideoSection } from "@/components/VideoSection";
+import { IconArrow, IconCap, IconHandshake, IconHeart, IconSpark, IconUsers } from "@/components/Icons";
+import { Testimonials } from "@/components/Testimonials";
 
-// ---- Content (edit text here) ----
+
 
 const stats = [
-  { value: "650", label: "Youth impacted", note: "BIPOC, newcomer and underserved youth across Alberta", tone: "bg-lilac", Icon: IconUsers },
+  { value: "650", label: "Youth impacted", note: "BIPOC, newcomer and underserved youth across Alberta", tone: "bg-peach", Icon: IconUsers },
   { value: "450", label: "Program graduates", note: "Completed Dream It · Plan It · Build It", tone: "bg-sky", Icon: IconCap },
   { value: "45", label: "Community partners", note: "Businesses, foundations and government", tone: "bg-lime", Icon: IconHandshake },
 ];
@@ -26,8 +27,8 @@ const stages = [
     name: "Dream it",
     weeks: "Weeks 1 to 2",
     text: "Find your strengths, turn lived experience into insight, and shape an idea with your mentor.",
-    image:dreamImage,
     tone: "bg-lilac",
+    image: dreamImage,
     alt: "A SIYS facilitator leading a workshop with youth around a table",
     position: "object-center",
   },
@@ -36,8 +37,8 @@ const stages = [
     name: "Plan it",
     weeks: "Weeks 3 to 4",
     text: "Budgeting, pricing, a one-page lean canvas, and your brand: values, colours, logo and tagline.",
-    image:planImage,
     tone: "bg-sky",
+    image: planImage,
     alt: "A group of SIYS youth, mentors and community members smiling together",
     position: "object-center",
   },
@@ -46,13 +47,15 @@ const stages = [
     name: "Build it",
     weeks: "Week 5",
     text: "Pitch to community judges and celebrate at the Entrepreneurial Graduation Ceremony.",
-    image:buildImage,
     tone: "bg-peach",
+    image: buildImage,
     alt: "A young woman pitching her venture, Fair & Care, at a SIYS showcase",
     position: "object-[70%_center]",
   },
 ];
 
+// To add a photo: put it in src/assets/stories/, import it at the top of this file,
+// then add photo: theImport to that person's line below.
 const stories = [
   { name: "Amari K.", age: 19, venture: "EcoThreads Calgary", tag: "Young founder", quote: "My mentor looked at my sketchbooks and said, this is your competitive edge.", tone: "bg-lilac", dot: "bg-purple" },
   { name: "Tariq M.", age: 21, venture: "Urban Tech Collective", tag: "Now a mentor", quote: "SIYS gave me mentors who actually picked up the phone. Now I mentor two youth myself.", tone: "bg-sky", dot: "bg-cyan-deep" },
@@ -62,6 +65,20 @@ const stories = [
 
 function initials(name) {
   return name.split(" ").map((p) => p[0]).join("").replace(".", "");
+}
+
+// Shows the person's photo if the story has one, otherwise their initials.
+// Only use real photos of the actual person, shared with their consent.
+function Avatar({ story, className }) {
+  return (
+    <span className={`relative grid shrink-0 place-items-center overflow-hidden rounded-full font-black ${className}`}>
+      {story.photo ? (
+        <Image src={story.photo} alt={`Portrait of ${story.name}`} fill sizes="80px" className="object-cover" />
+      ) : (
+        initials(story.name)
+      )}
+    </span>
+  );
 }
 
 // ---- Page ----
@@ -88,7 +105,9 @@ export default function Home() {
                 </p>
                 <h1 className="text-[3.2rem] sm:text-7xl lg:text-[4.6rem] xl:text-[5.2rem] 2xl:text-[6.4rem]">
                   <span className="headline block">Your struggle</span>
-                  <span className="headline-italic block text-purple">builds your future</span>
+                  <span className="headline-italic block text-purple">
+                    builds your <span className="marker">future</span>
+                  </span>
                 </h1>
               </div>
 
@@ -105,6 +124,9 @@ export default function Home() {
                     className="object-cover object-[30%_center]"
                   />
                 </figure>
+                <HandNote className="absolute -left-48 bottom-[8.5rem] hidden -rotate-6 xl:block">
+                  you&apos;ve got this!
+                </HandNote>
                 <div className="absolute bottom-4 left-4 flex -rotate-3 items-center gap-2 rounded-2xl bg-white px-3 py-2 text-xs font-bold shadow-[0_12px_30px_-18px_rgba(35,18,18,0.6)] lg:-left-10 lg:bottom-20">
                   <span className="grid h-6 w-6 place-items-center rounded-full bg-lime">✓</span> Mentor matched
                 </div>
@@ -114,7 +136,7 @@ export default function Home() {
               </div>
 
               <div className="relative overflow-hidden rounded-[28px] bg-lilac p-7 md:p-9 lg:-mr-[56%] lg:pr-[45%]">
-                <Squiggle className="pointer-events-none absolute -bottom-6 left-0 h-48 w-full text-lilac-deep" />
+                <Squiggle className="pointer-events-none absolute -bottom-6 left-0 h-48 w-full text-purple/45" />
                 <div className="relative max-w-md space-y-6">
                   <p className="text-lg leading-relaxed">
                     Free entrepreneurship, mentorship and leadership programs for BIPOC, newcomer and underserved youth
@@ -127,11 +149,11 @@ export default function Home() {
                     >
                       Join a program <IconArrow />
                     </Link>
-                    <Link href="/#get-involved" className="text-sm font-medium underline underline-offset-4">
+                    <Link href="/#get-involved" className="text-sm font-medium text-ink underline underline-offset-4 hover:text-purple-deep">
                       Support youth
                     </Link>
                   </div>
-                  <p className="pt-4 text-sm">
+                  <p className="pt-4 text-sm text-ink-soft">
                     Calgary, Alberta · Black-led · Human-centered
                   </p>
                 </div>
@@ -144,9 +166,8 @@ export default function Home() {
       {/* 01b AS SEEN ON */}
       <PressStrip />
 
-
       {/* 02 IMPACT */}
-      <section aria-labelledby="impact" className="reveal mx-3  rounded-[28px] bg-white px-3 py-14 md:mx-6 md:px-4">
+      <section aria-labelledby="impact" className="reveal mx-3 mt-3 rounded-[28px] bg-white px-3 py-14 md:mx-6 md:px-4">
         <h2 id="impact" className="sr-only">Our impact</h2>
         <div className="grid gap-3 md:grid-cols-3">
           {stats.map(({ value, label, note, tone, Icon }) => (
@@ -176,15 +197,15 @@ export default function Home() {
       {/* 03 DREAM PLAN BUILD */}
       <section id="program" className="reveal mx-3 mt-3 rounded-[28px] bg-ink px-6 py-16 text-white md:mx-6 md:px-10 md:py-20">
         <div className="flex flex-wrap items-end justify-between gap-8">
-          <h2 className="text-4xl md:text-7xl">
+          <h2 className="text-5xl md:text-7xl">
             <span className="headline block">Dream it. Plan it.</span>
-            <span className="headline-italic block text-lilac">build it.</span>
+            <span className="headline-italic block text-spark">build it.</span>
           </h2>
           <div className="max-w-sm space-y-5">
             <p className="leading-relaxed text-white/75">
               Our flagship 5-week journey takes youth from an idea to a pitch, with a mentor beside them the whole way.
             </p>
-            <Link href="/apply" className="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-bold text-ink hover:bg-lilac">
+            <Link href="/apply" className="inline-flex items-center gap-2 rounded-full bg-spark px-6 py-3 text-sm font-bold text-ink transition-colors hover:bg-white">
               Apply for the next cohort <IconArrow />
             </Link>
           </div>
@@ -198,7 +219,7 @@ export default function Home() {
                   <span className="grid h-11 w-11 place-items-center rounded-full bg-ink text-sm font-black text-white">{step}</span>
                   <span className="rounded-full bg-white/70 px-3 py-1 text-xs font-bold uppercase tracking-wider">{weeks}</span>
                 </div>
-                 <div className="relative aspect-[4/3] overflow-hidden rounded-[20px]">
+                <div className="relative aspect-[4/3] overflow-hidden rounded-[20px]">
                   <Image
                     src={image}
                     alt={alt}
@@ -223,49 +244,12 @@ export default function Home() {
         </ol>
         <p className="mt-8 text-center text-sm text-white/60">Graduates join the SIYS alumni network and ongoing mentorship.</p>
       </section>
+
+      {/* VIDEOS */}
       <VideoSection />
 
       {/* 04 COMMUNITY */}
-      <section id="stories" className="reveal mx-3 mt-3 overflow-hidden rounded-[28px] bg-paper px-6 py-16 md:mx-6 md:px-10">
-        <div className="flex flex-wrap items-end justify-between gap-8">
-          <SectionTitle bold="Join our" italic="community" />
-          <div className="flex items-center gap-4">
-            <div className="flex">
-              {stories.map((s) => (
-                <span key={s.name} className={`-ml-3 grid h-12 w-12 place-items-center rounded-full border-[3px] border-paper text-xs font-black first:ml-0 ${s.tone}`}>
-                  {initials(s.name)}
-                </span>
-              ))}
-            </div>
-            <p className="max-w-[12rem] text-sm leading-snug">
-              <span className="font-black">450+ graduates</span> building ventures across Alberta
-            </p>
-          </div>
-        </div>
-
-        <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {stories.map((s) => (
-            <article key={s.name} className="lift flex flex-col overflow-hidden rounded-[24px] bg-white">
-              <div className={`relative flex h-40 items-end justify-between p-5 ${s.tone}`}>
-                <span className="grid h-20 w-20 place-items-center rounded-full border-4 border-white bg-white/60 text-2xl font-black">
-                  {initials(s.name)}
-                </span>
-                <span className="rounded-full bg-white px-3 py-1 text-xs font-bold">{s.tag}</span>
-              </div>
-              <div className="flex flex-1 flex-col justify-between gap-5 p-5">
-                <p className="text-[15px] leading-relaxed">&ldquo;{s.quote}&rdquo;</p>
-                <div className="space-y-1 border-t border-black/10 pt-4">
-                  <p className="font-black">{s.name}, {s.age}</p>
-                  <p className="flex items-center gap-2 text-xs text-ink-soft">
-                    <span className={`h-2 w-2 rounded-full ${s.dot}`} /> {s.venture}
-                  </p>
-                </div>
-              </div>
-            </article>
-          ))}
-        </div>
-      </section>
-
+       <Testimonials />
 
       {/* 05 WHY SIYS */}
       <section id="why" className="reveal mx-3 mt-3 rounded-[28px] bg-white px-3 py-14 md:mx-6 md:px-4">
@@ -287,7 +271,7 @@ export default function Home() {
                 Youth are paired with business leaders, social workers and community innovators who offer real-world
                 guidance and accountability.
               </p>
-              <p className="headline-italic pt-4 text-2xl">&ldquo;Pressure creates purpose.&rdquo;</p>
+              <p className="headline-italic pt-4 text-2xl">Mentors who&rsquo;ve walked the same road.</p>
             </div>
           </article>
 
@@ -314,23 +298,28 @@ export default function Home() {
           </article>
         </div>
 
-        <div className="px-3 pt-14 md:px-6 md:pt-28">
+        <div className="pt-14">
           <DeliveryPartners />
         </div>
 
-        <div className="px-3 pt-14 md:px-6">
+        <div className="px-3 pt-20 md:px-6 md:pt-28">
           <PartnerWall />
         </div>
       </section>
 
       {/* 06 GET INVOLVED */}
-      <section id="get-involved" className="reveal mx-3 my-3 rounded-[28px] bg-lilac px-6 py-16 md:mx-6 md:px-10">
-        <SectionTitle bold="Your next chapter" italic="starts here" />
+      <section id="get-involved" className="reveal mx-3 my-3 rounded-[28px] bg-spark px-6 py-16 md:mx-6 md:px-10">
+        <div className="relative">
+          <SectionTitle bold="Your next chapter" italic="starts here" />
+          <HandNote flip color="text-ink" className="absolute -bottom-14 left-[19rem] hidden rotate-3 md:block md:left-[22rem]">
+            your turn
+          </HandNote>
+        </div>
         <div className="mt-12 grid gap-4 lg:grid-cols-[1.5fr_1fr_1fr]">
           <Link href="/apply" className="lift group relative flex min-h-80 flex-col justify-between overflow-hidden rounded-[28px] bg-ink p-8 text-white">
             <div aria-hidden="true" className="absolute -right-16 -top-16 h-56 w-56 rounded-full bg-purple/40" />
             <div className="relative">
-              <p className="text-xs font-bold uppercase tracking-wider text-lilac">Youth 14 to 25</p>
+              <p className="text-xs font-bold uppercase tracking-wider text-spark">Youth 14 to 25</p>
               <h3 className="mt-4 text-5xl">
                 <span className="headline block">Join a</span>
                 <span className="headline-italic block">program</span>
@@ -356,8 +345,8 @@ export default function Home() {
             </div>
           </Link>
 
-          <Link href="/#get-involved" className="lift group flex min-h-80 flex-col justify-between rounded-[28px] bg-peach p-7">
-            <span className="grid h-12 w-12 place-items-center rounded-full bg-white">
+          <Link href="/#get-involved" className="lift group flex min-h-80 flex-col justify-between rounded-[28px] bg-white p-7">
+            <span className="grid h-12 w-12 place-items-center rounded-full bg-peach">
               <IconHeart />
             </span>
             <div>
