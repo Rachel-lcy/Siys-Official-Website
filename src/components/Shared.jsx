@@ -24,7 +24,7 @@ export function Logo({ variant = "compact" }) {
   );
 }
 
-export function Nav() {
+export function Nav({divider = true}) {
   const links = [
     { href: "/#program", label: "Programs" },
     { href: "/#stories", label: "Stories" },
@@ -32,7 +32,11 @@ export function Nav() {
     { href: "/#get-involved", label: "Get involved" },
   ];
   return (
-    <header className="relative flex items-center justify-between gap-6 px-6 py-5 after:absolute after:inset-x-6 after:bottom-0 after:h-px after:bg-ink/10 md:px-10 md:py-6 md:after:inset-x-10">
+    <header
+      className={`relative flex items-center justify-between gap-6  px-6 py-5 md:px-10 md:py-6 ${
+      divider ? "after:absolute after:inset-x-6 after:bottom-0 after:h-px after:bg-ink/10 md:after:inset-x-10" : ""
+      }`}
+    >
       <Logo variant="full" />
       <nav aria-label="Main" className="hidden gap-10 text-sm md:flex">
         {links.map((l) => (

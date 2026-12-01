@@ -11,7 +11,7 @@ const empty = {
   phone: "",
   age: "",
   city: "",
-  program: "5-week evening track",
+  program: "5-Week Weekly (1 session a week)",
   heard: "",
   reason: "",
   guardian: "",
@@ -110,8 +110,8 @@ export function ApplyForm() {
         </Field>
         <Field label="Program">
           <select className={inputClass} value={form.program} onChange={(e) => set("program", e.target.value)}>
-            <option>5-week evening track</option>
-            <option>5-day break intensive</option>
+            <option>5-Week Weekly (1 session a week)</option>
+            <option>5-Day Intensive (1 hour a day)</option>
           </select>
         </Field>
       </div>
