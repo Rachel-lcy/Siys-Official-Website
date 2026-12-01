@@ -13,6 +13,7 @@ export function LoginForm({ role }) {
   const [classCode, setClassCode] = useState("");
   const [error, setError] = useState("");
   const [message, setMessage] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
   const router = useRouter();
   const isStudent = role === "student";
 
@@ -42,8 +43,23 @@ export function LoginForm({ role }) {
         <input type="email" required placeholder={isStudent ? "you@email.com" : "name@siys.ca"} className={inputClass} />
       </label>
       <label className="block space-y-1.5 text-sm font-medium">
-        <span>Password</span>
-        <input type="password" required className={inputClass} />
+        <span className="flex items-center justify-between">
+          Password
+          <span className="text-xs font-normal text-ink-soft">
+            Forgot it? {isStudent ? "Ask your facilitator." : "Contact your admin."}
+          </span>
+        </span>
+        <span className="relative block">
+          <input type={showPassword ? "text" : "password"} required className={`${inputClass} pr-20`} />
+          <button
+            type="button"
+            onClick={() => setShowPassword((v) => !v)}
+            aria-pressed={showPassword}
+            className="absolute inset-y-0 right-3 my-auto h-8 rounded-full px-3 text-xs font-bold text-purple-deep hover:bg-lilac"
+          >
+            {showPassword ? "Hide" : "Show"}
+          </button>
+        </span>
       </label>
 
       {isStudent && (
@@ -76,9 +92,12 @@ export function LoginForm({ role }) {
       <button type="submit" className="w-full rounded-full bg-purple py-3 text-sm font-bold text-white hover:bg-purple-deep">
         {isStudent ? "Log in to my learning" : "Log in to dashboard"}
       </button>
-      <p className="text-center text-xs text-ink-soft">
-        {isStudent ? `Demo: any email and password, class code ${DEMO_CLASS_CODE}.` : "Demo: any email and password will work."}
-      </p>
+      {/* Demo hint shows only while developing (npm run dev), never on the live site */}
+      {process.env.NODE_ENV === "development" && (
+        <p className="text-center text-xs text-ink-soft">
+          {isStudent ? `Demo: any email and password, class code ${DEMO_CLASS_CODE}.` : "Demo: any email and password will work."}
+        </p>
+      )}
       {message && (
         <p className="rounded-2xl bg-white px-4 py-3 text-sm text-ink-soft" role="status">
           {message}
