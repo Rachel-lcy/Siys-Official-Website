@@ -48,6 +48,7 @@ export function VolunteerForm() {
         name: form.name.trim(),
         email: form.email.trim(),
         status: "new",
+        check: "pending",
         submitted: today(),
       });
     });

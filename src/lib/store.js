@@ -21,14 +21,17 @@ export const seed = {
     { id: "a7", name: "Chloe Nguyen", email: "chloe.n@example.com", phone: "587-555-0155", age: 26, city: "Calgary", program: "5-Week Weekly (1 session a week)", heard: "Google", reason: "I want to start a design studio.", guardian: "", status: "declined", submitted: "2026-11-08" },
   ],
   volunteers: [
-    { id: "v1", name: "Priya Shah", email: "priya.s@example.com", role: "Mentor", expertise: "Small business accounting", availability: "Weekday evenings", status: "new", submitted: "2026-11-21" },
-    { id: "v2", name: "Marcus Bell", email: "m.bell@example.com", role: "Events & programs", expertise: "Venture capital", availability: "Graduation days", status: "approved", submitted: "2026-11-15" },
-    { id: "v3", name: "Hannah Lee", email: "hannah.l@example.com", role: "Workshop support", expertise: "Youth work, public speaking", availability: "Saturdays", status: "approved", submitted: "2026-11-02" },
+    // check: background check (police information check with vulnerable sector), "pending" or "cleared"
+    { id: "v1", name: "Priya Shah", email: "priya.s@example.com", role: "Mentor", expertise: "Small business accounting", availability: "Weekday evenings", status: "new", check: "pending", submitted: "2026-11-21" },
+    { id: "v4", name: "Aisha Rahman", email: "aisha.r@example.com", role: "Workshop support", expertise: "Graphic design, Canva", availability: "Saturdays", status: "new", check: "pending", submitted: "2026-11-19" },
+    { id: "v2", name: "Marcus Bell", email: "m.bell@example.com", role: "Mentor", expertise: "Venture capital", availability: "Graduation days", status: "approved", check: "cleared", submitted: "2026-11-15" },
+    { id: "v3", name: "Hannah Lee", email: "hannah.l@example.com", role: "Mentor", expertise: "Youth work, public speaking", availability: "Saturdays", status: "approved", check: "cleared", submitted: "2026-11-02" },
+    { id: "v5", name: "Tom Fischer", email: "tom.f@example.com", role: "Admin & operations", expertise: "Spreadsheets, scheduling", availability: "Weekday mornings", status: "approved", check: "pending", submitted: "2026-10-28" },
   ],
   students: [
-    { id: "s1", name: "Jordan Clarke", email: "jordan.c@example.com", cohort: "Winter 2027", mentor: "Priya Shah", unitsDone: 2, lastActive: "2026-11-25" },
+    { id: "s1", name: "Jordan Clarke", email: "jordan.c@example.com", cohort: "Winter 2027", mentor: "Marcus Bell", unitsDone: 2, lastActive: "2026-11-25" },
     { id: "s2", name: "Amina Bello", email: "amina.b@example.com", cohort: "Winter 2027", mentor: "Hannah Lee", unitsDone: 3, lastActive: "2026-11-24" },
-    { id: "s3", name: "Tyler Brooks", email: "tyler.b@example.com", cohort: "Winter 2027", mentor: "Priya Shah", unitsDone: 1, lastActive: "2026-11-19" },
+    { id: "s3", name: "Tyler Brooks", email: "tyler.b@example.com", cohort: "Winter 2027", mentor: "Hannah Lee", unitsDone: 1, lastActive: "2026-11-19" },
     { id: "s4", name: "Mei Chen", email: "mei.c@example.com", cohort: "Fall 2026", mentor: "Marcus Bell", unitsDone: 5, lastActive: "2026-11-02" },
     { id: "s5", name: "Samuel Osei", email: "samuel.o@example.com", cohort: "Fall 2026", mentor: "Hannah Lee", unitsDone: 5, lastActive: "2026-10-30" },
   ],
