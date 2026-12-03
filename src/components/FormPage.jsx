@@ -3,7 +3,8 @@ import Link from "next/link";
 import { Nav } from "@/components/Shared";
 
 // image (optional): a static photo import. With a photo the panel turns dark with white text.
-export function FormPage({ bold, italic, intro, points, caps = false, steps, image, children }) {
+// proof (optional): { photo, caption, stats: [{ value, label }] } shows an inset photo card with impact numbers.
+export function FormPage({ bold, italic, intro, points, caps = false, steps, image, proof, children }) {
   const dark = Boolean(image);
   return (
     <div className="m-3 rounded-[28px] bg-mist md:m-6">
@@ -58,6 +59,33 @@ export function FormPage({ bold, italic, intro, points, caps = false, steps, ima
               ))}
             </ul>
           </div>
+
+          {proof && (
+            <figure className="relative mt-auto overflow-hidden rounded-[22px] bg-white shadow-[0_12px_40px_-20px_rgb(74_31_224/0.45)]">
+              <div className="relative aspect-[2/1]">
+                <Image
+                  src={proof.photo}
+                  alt=""
+                  fill
+                  placeholder="blur"
+                  sizes="(min-width: 1024px) 40vw, 100vw"
+                  className="object-cover object-center"
+                />
+                <figcaption className="absolute left-4 top-4 rounded-full bg-white/90 px-3 py-1 text-xs font-bold backdrop-blur-sm">
+                  {proof.caption}
+                </figcaption>
+              </div>
+              <dl className="grid grid-cols-3 divide-x divide-black/10 px-2 py-5">
+                {proof.stats.map((s) => (
+                  <div key={s.label} className="px-3 text-center">
+                    <dt className="sr-only">{s.label}</dt>
+                    <dd className="headline text-3xl text-purple md:text-4xl">{s.value}</dd>
+                    <dd className="mt-1 text-xs leading-snug text-ink-soft">{s.label}</dd>
+                  </div>
+                ))}
+              </dl>
+            </figure>
+          )}
 
           {steps && (
             <div className="relative mt-auto">

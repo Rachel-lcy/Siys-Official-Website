@@ -22,8 +22,8 @@ export const seed = {
   ],
   volunteers: [
     { id: "v1", name: "Priya Shah", email: "priya.s@example.com", role: "Mentor", expertise: "Small business accounting", availability: "Weekday evenings", status: "new", submitted: "2026-11-21" },
-    { id: "v2", name: "Marcus Bell", email: "m.bell@example.com", role: "Pitch judge", expertise: "Venture capital", availability: "Graduation days", status: "approved", submitted: "2026-11-15" },
-    { id: "v3", name: "Hannah Lee", email: "hannah.l@example.com", role: "Facilitator", expertise: "Youth work, public speaking", availability: "Saturdays", status: "approved", submitted: "2026-11-02" },
+    { id: "v2", name: "Marcus Bell", email: "m.bell@example.com", role: "Events & programs", expertise: "Venture capital", availability: "Graduation days", status: "approved", submitted: "2026-11-15" },
+    { id: "v3", name: "Hannah Lee", email: "hannah.l@example.com", role: "Workshop support", expertise: "Youth work, public speaking", availability: "Saturdays", status: "approved", submitted: "2026-11-02" },
   ],
   students: [
     { id: "s1", name: "Jordan Clarke", email: "jordan.c@example.com", cohort: "Winter 2027", mentor: "Priya Shah", unitsDone: 2, lastActive: "2026-11-25" },
