@@ -28,6 +28,11 @@ export const seed = {
     { id: "v3", name: "Hannah Lee", email: "hannah.l@example.com", role: "Mentor", expertise: "Youth work, public speaking", availability: "Saturdays", status: "approved", check: "cleared", submitted: "2026-11-02" },
     { id: "v5", name: "Tom Fischer", email: "tom.f@example.com", role: "Admin & operations", expertise: "Spreadsheets, scheduling", availability: "Weekday mornings", status: "approved", check: "pending", submitted: "2026-10-28" },
   ],
+  // One class code per cohort. Students type it once, the first time they join.
+  cohorts: [
+    { id: "c1", name: "Winter 2027", code: "WINTER27-7QMP", open: true },
+    { id: "c2", name: "Fall 2026", code: "FALL26-3HDR", open: false },
+  ],
   students: [
     { id: "s1", name: "Jordan Clarke", email: "jordan.c@example.com", cohort: "Winter 2027", mentor: "Marcus Bell", unitsDone: 2, lastActive: "2026-11-25" },
     { id: "s2", name: "Amina Bello", email: "amina.b@example.com", cohort: "Winter 2027", mentor: "Hannah Lee", unitsDone: 3, lastActive: "2026-11-24" },
@@ -35,11 +40,12 @@ export const seed = {
     { id: "s4", name: "Mei Chen", email: "mei.c@example.com", cohort: "Fall 2026", mentor: "Marcus Bell", unitsDone: 5, lastActive: "2026-11-02" },
     { id: "s5", name: "Samuel Osei", email: "samuel.o@example.com", cohort: "Fall 2026", mentor: "Hannah Lee", unitsDone: 5, lastActive: "2026-10-30" },
   ],
+  // audience: who sees it in their area. "students", "volunteers" or "everyone"
   events: [
-    { id: "e1", title: "Winter cohort info session", date: "2026-12-05", time: "6:00 pm", location: "Online", type: "Info session" },
-    { id: "e2", title: "Mentor orientation", date: "2026-12-12", time: "10:00 am", location: "Calgary Central Library", type: "Volunteers" },
-    { id: "e3", title: "Winter cohort kick-off", date: "2027-01-14", time: "6:00 pm", location: "Calgary Central Library", type: "Program" },
-    { id: "e4", title: "Graduation showcase", date: "2027-02-11", time: "5:30 pm", location: "Calgary Central Library", type: "Graduation" },
+    { id: "e1", title: "Winter cohort info session", date: "2026-12-05", time: "6:00 pm", location: "Online", type: "Info session", audience: "everyone", link: "https://zoom.us/j/0000000000", description: "Meet the team, hear how the 5-week and 5-day formats work, and ask anything before the winter cohort starts." },
+    { id: "e2", title: "Mentor orientation", date: "2026-12-12", time: "10:00 am", location: "Calgary Central Library", type: "Volunteers", audience: "volunteers", link: "", description: "Training for new mentors: the program, safeguarding when working with youth under 18, and how weekly check-ins work." },
+    { id: "e3", title: "Winter cohort kick-off", date: "2027-01-14", time: "6:00 pm", location: "Calgary Central Library", type: "Program", audience: "students", link: "", description: "First session of the winter cohort. Meet your classmates and mentor and start Unit 1. Bring a notebook." },
+    { id: "e4", title: "Graduation showcase", date: "2027-02-11", time: "5:30 pm", location: "Calgary Central Library", type: "Graduation", audience: "everyone", link: "", description: "Graduates pitch their ideas to the community. Family, friends, mentors and partners are welcome." },
   ],
   // The logged-in demo student (Jordan Clarke)
   me: {
@@ -61,7 +67,8 @@ function read() {
   if (cache) return cache;
   try {
     const raw = window.localStorage.getItem(KEY);
-    cache = raw ? JSON.parse(raw) : seed;
+    // Fill in any section added after this browser first saved its data (for example cohorts)
+    cache = raw ? { ...seed, ...JSON.parse(raw) } : seed;
   } catch {
     cache = seed;
   }
@@ -91,6 +98,21 @@ export function updateStore(change) {
   const next = structuredClone(read());
   change(next);
   write(next);
+}
+
+// Who an event is for. Older events saved before this field existed fall back on their type.
+export function audienceOf(e) {
+  return e.audience || (e.type === "Volunteers" ? "volunteers" : "everyone");
+}
+
+// Class code from a cohort name: "Spring 2027" -> "SPRING27-K4X9".
+// Letters and digits that look alike (0/O, 1/I/L) are left out so codes are easy to read aloud.
+export function makeClassCode(name) {
+  const [season = "CLASS", year = ""] = name.trim().toUpperCase().split(/\s+/);
+  const chars = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
+  let tail = "";
+  for (let i = 0; i < 4; i++) tail += chars[Math.floor(Math.random() * chars.length)];
+  return `${season.replace(/[^A-Z]/g, "")}${year.slice(-2)}-${tail}`;
 }
 
 export function resetStore() {

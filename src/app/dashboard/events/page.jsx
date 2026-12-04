@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { Field, inputClass } from "@/components/ui";
-import { formatDate, newId, updateStore, useStore, useToday } from "@/lib/store";
+import { audienceOf, formatDate, newId, updateStore, useStore, useToday } from "@/lib/store";
 import { Drawer, PageHeader, StatusTabs, searchClass, selectClass } from "../parts";
 
 // Who each event is for. The colour shows up on the date tile and the type label.
@@ -13,7 +13,14 @@ const types = {
   Graduation: "bg-[#dff3e4] text-[#1f6b35]",
   Community: "bg-[#fdecd9] text-[#8a4b0f]",
 };
-const blank = { title: "", date: "", time: "", location: "", type: "Program" };
+const blank = { title: "", date: "", time: "", location: "", type: "Program", audience: "everyone", description: "", link: "" };
+
+const audiences = [
+  { value: "everyone", label: "Everyone", hint: "Students, volunteers and the public" },
+  { value: "students", label: "Students", hint: "Only shows in the student area" },
+  { value: "volunteers", label: "Volunteers", hint: "Hidden from students" },
+];
+const audienceLabel = { everyone: "Everyone", students: "Students only", volunteers: "Volunteers only" };
 
 function daysUntil(iso, now) {
   return Math.round((new Date(`${iso}T12:00:00`) - new Date(`${now}T12:00:00`)) / 86400000);
@@ -39,7 +46,7 @@ function EventDrawer({ open, event, onClose, onSave, onDelete }) {
   // Load the event being edited (or a blank form) each time the drawer opens
   useEffect(() => {
     if (!open) return;
-    setForm(event ? { ...blank, ...event } : blank);
+    setForm(event ? { ...blank, ...event, audience: audienceOf(event) } : blank);
     setError("");
     setConfirming(false);
   }, [open, event]);
@@ -50,11 +57,17 @@ function EventDrawer({ open, event, onClose, onSave, onDelete }) {
       setError("Enter a title and a date.");
       return;
     }
+    if (form.link.trim() && !/^https?:\/\/\S+$/.test(form.link.trim())) {
+      setError("The link should start with https://");
+      return;
+    }
     onSave({
       ...form,
       title: form.title.trim(),
       time: form.time.trim() || "Time to be confirmed",
       location: form.location.trim() || "Location to be confirmed",
+      description: form.description.trim(),
+      link: form.link.trim(),
     });
   }
 
@@ -66,7 +79,7 @@ function EventDrawer({ open, event, onClose, onSave, onDelete }) {
       header={
         <div>
           <h2 className="text-xl font-bold">{event ? "Edit event" : "Add an event"}</h2>
-          <p className="text-sm text-ink-soft">Upcoming events also show in the student area.</p>
+          <p className="text-sm text-ink-soft">Choose who sees it under "Who can see it".</p>
         </div>
       }
       footer={
@@ -142,12 +155,56 @@ function EventDrawer({ open, event, onClose, onSave, onDelete }) {
               <button
                 key={t}
                 type="button"
-                onClick={() => setForm({ ...form, type: t })}
+                onClick={() => setForm({ ...form, type: t, audience: t === "Volunteers" ? "volunteers" : form.audience === "volunteers" ? "everyone" : form.audience })}
                 aria-pressed={form.type === t}
                 className={`rounded-full px-4 py-2 text-sm ${form.type === t ? `${style} font-bold ring-2 ring-current` : "bg-mist"}`}
               >
                 {t}
               </button>
+            ))}
+          </div>
+        </fieldset>
+        <Field label="Description (optional)">
+          <textarea
+            rows={4}
+            className={inputClass}
+            value={form.description}
+            onChange={(e) => setForm({ ...form, description: e.target.value })}
+            placeholder="What happens, who it's for and anything to bring"
+          />
+        </Field>
+        <Field label="Online link or RSVP (optional)">
+          <input
+            type="url"
+            className={inputClass}
+            value={form.link}
+            onChange={(e) => setForm({ ...form, link: e.target.value })}
+            placeholder="https://zoom.us/j/..."
+          />
+        </Field>
+        <fieldset>
+          <legend className="mb-2 text-sm font-medium">Who can see it</legend>
+          <div className="grid gap-2">
+            {audiences.map((a) => (
+              <label
+                key={a.value}
+                className={`flex cursor-pointer items-center gap-3 rounded-2xl border px-4 py-3 text-sm has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-purple ${
+                  form.audience === a.value ? "border-purple bg-lilac" : "border-black/15"
+                }`}
+              >
+                <input
+                  type="radio"
+                  name="audience"
+                  value={a.value}
+                  checked={form.audience === a.value}
+                  onChange={() => setForm({ ...form, audience: a.value })}
+                  className="accent-purple"
+                />
+                <span>
+                  <span className="block font-bold">{a.label}</span>
+                  <span className="block text-xs text-ink-soft">{a.hint}</span>
+                </span>
+              </label>
             ))}
           </div>
         </fieldset>
@@ -276,12 +333,16 @@ export default function EventsPage() {
                       <span className="min-w-0 flex-1">
                         <span className="flex flex-wrap items-center gap-2">
                           <span className={`rounded-full px-2.5 py-0.5 text-[11px] font-bold ${style}`}>{e.type}</span>
+                          <span className="text-xs text-ink-soft">{audienceLabel[audienceOf(e)]}</span>
                           {soon && <span className="text-xs font-bold text-purple-deep">{soon}</span>}
                         </span>
                         <span className="mt-1 block truncate font-bold">{e.title}</span>
                         <span className="block truncate text-sm text-ink-soft">
                           {e.time} · {e.location}
                         </span>
+                        {e.description && (
+                          <span className="mt-1 block truncate text-xs text-ink-soft">{e.description}</span>
+                        )}
                       </span>
                       <span className="hidden shrink-0 text-sm text-ink-soft sm:block">Edit →</span>
                     </button>
