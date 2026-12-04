@@ -62,3 +62,14 @@ export const IconPlus = (p) => (
     <path d="M12 5v14M5 12h14" />
   </Svg>
 );
+export const IconChat = (p) => (
+  <Svg {...p}>
+    <path d="M4.5 6.5a2 2 0 0 1 2-2h11a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H10l-4 3.5v-3.5h0a2 2 0 0 1-1.5-2z" />
+  </Svg>
+);
+export const IconPen = (p) => (
+  <Svg {...p}>
+    <path d="M15.5 4.5 19.5 8.5 9 19H5v-4z" />
+    <path d="M13 7l4 4" />
+  </Svg>
+);

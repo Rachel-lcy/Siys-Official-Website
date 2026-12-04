@@ -3,7 +3,9 @@
 import Link from "next/link";
 import { DemoNote, StatusPill } from "@/components/ui";
 import { formatDate, useStore, useToday } from "@/lib/store";
-import { IconArrow, IconCalendar, IconCap, IconCheck, IconClock, IconHeart, IconInbox, IconPlus } from "./icons";
+import { MentorOverview } from "./MentorOverview";
+import { sessionOf } from "./people";
+import { IconArrow, IconCalendar, IconCap, IconChat, IconCheck, IconClock, IconHeart, IconInbox, IconPlus } from "./icons";
 
 // Whole days from one ISO date to another
 function daysBetween(from, to) {
@@ -38,6 +40,7 @@ function Card({ title, action, href, children, className = "" }) {
 export function Overview() {
   const data = useStore();
   const now = useToday();
+  if (sessionOf(data).role === "mentor") return <MentorOverview />;
 
   const newApps = data.applications.filter((a) => a.status === "new");
   const newVols = data.volunteers.filter((v) => v.status === "new");
@@ -47,8 +50,15 @@ export function Overview() {
   const nextEvent = now ? upcoming[0] : null;
   const daysToNext = nextEvent ? daysBetween(now, nextEvent.date) : null;
 
+  const reported = (data.posts || []).filter((p) => (p.reports > 0 && !p.reviewed) || (p.replies || []).some((r) => r.reports > 0 && !r.reviewed));
+
   // What staff should deal with first
   const todo = [
+    reported.length > 0 && {
+      href: "/dashboard/community",
+      Icon: IconChat,
+      text: `${reported.length} reported post${reported.length > 1 ? "s" : ""} to review`,
+    },
     newApps.length > 0 && {
       href: "/dashboard/applications",
       Icon: IconInbox,

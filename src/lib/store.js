@@ -47,6 +47,20 @@ export const seed = {
     { id: "e3", title: "Winter cohort kick-off", date: "2027-01-14", time: "6:00 pm", location: "Calgary Central Library", type: "Program", audience: "students", link: "", description: "First session of the winter cohort. Meet your classmates and mentor and start Unit 1. Bring a notebook." },
     { id: "e4", title: "Graduation showcase", date: "2027-02-11", time: "5:30 pm", location: "Calgary Central Library", type: "Graduation", audience: "everyone", link: "", description: "Graduates pitch their ideas to the community. Family, friends, mentors and partners are welcome." },
   ],
+  // Community wall. scope "cohort": only that cohort sees it. scope "all": every current student and alumni see it.
+  // role: "student", "mentor" or "staff". kind "resource" marks jobs, contacts, events and tools to share.
+  // reactions list who reacted, by person id.
+  posts: [
+    { id: "p1", cohort: "Winter 2027", authorId: "staff", author: "SIYS team", role: "staff", date: "2026-11-30", pinned: true, unit: "Week 3 · Strategy and money", text: "This week's question: what did a real customer tell you that changed your idea? One sentence is enough.", reactions: { heart: ["s2"], fire: [], clap: ["s3"], idea: [] }, replies: [], reports: 0, hidden: false },
+    { id: "p2", cohort: "Winter 2027", authorId: "s2", author: "Amina Bello", role: "student", date: "2026-12-02", unit: "Week 4 · Your brand and pitch", text: "Finished my one-page plan! Turns out my braiding prices were too low for the time it takes. Raised them by $15 and two clients still booked 🙌", reactions: { heart: ["s1", "s3"], fire: ["v2"], clap: ["v3"], idea: [] }, replies: [{ id: "r1", authorId: "v3", author: "Hannah Lee", role: "mentor", date: "2026-12-02", text: "This is exactly what pricing with confidence looks like. Proud of you, Amina!" }], reports: 0, hidden: false },
+    { id: "p3", cohort: "Winter 2027", authorId: "v2", author: "Marcus Bell", role: "mentor", date: "2026-12-01", unit: "", text: "Mentor tip: when someone says your idea is great, ask them \"would you pay for it today?\" The answer tells you a lot more.", reactions: { heart: [], fire: ["s2"], clap: [], idea: ["s1", "s3"] }, replies: [], reports: 0, hidden: false },
+    { id: "p4", cohort: "Winter 2027", authorId: "s3", author: "Tyler Brooks", role: "student", date: "2026-11-28", unit: "Week 2 · Problem discovery", text: "Interviewed 3 gamers about a tournament night idea. All of them said the hard part is finding a venue, not players. Changing my plan.", reactions: { heart: ["s2"], fire: [], clap: ["v3"], idea: ["v2"] }, replies: [], reports: 0, hidden: false },
+    { id: "p5", cohort: "Fall 2026", authorId: "s4", author: "Mei Chen", role: "student", date: "2026-10-30", unit: "Week 5 · Graduation showcase", text: "Pitched my tutoring app at graduation today. So nervous but I did it!", reactions: { heart: [], fire: [], clap: [], idea: [] }, replies: [], reports: 0, hidden: false },
+    { id: "p6", scope: "all", kind: "resource", cohort: "Fall 2026", authorId: "s5", author: "Samuel Osei", role: "student", date: "2026-12-03", unit: "", text: "For anyone pricing a product: the Calgary Public Library has free one-on-one business advice sessions. They helped me set up my first invoice. Happy to share what I learned, just reply here.", reactions: { heart: ["s2"], fire: [], clap: [], idea: ["s1", "s3", "v2"] }, replies: [{ id: "r2", authorId: "s2", author: "Amina Bello", role: "student", date: "2026-12-03", text: "Booking one this week, thank you Samuel!", reports: 0, hidden: false }], reports: 0, hidden: false },
+    { id: "p7", scope: "all", cohort: "Fall 2026", authorId: "s4", author: "Mei Chen", role: "student", date: "2026-12-01", unit: "", text: "One month after graduating: my tutoring app has 12 paying families now. Winter cohort, the customer interviews in Week 2 feel awkward but they are the most useful thing you will do. You've got this 💪", reactions: { heart: ["s1", "s2", "v3"], fire: ["s3"], clap: [], idea: [] }, replies: [], reports: 0, hidden: false },
+  ],
+  // Who is signed in to the dashboard. role "staff" sees everything. role "mentor" only sees their own students.
+  session: { role: "staff" },
   // The logged-in demo student (Jordan Clarke)
   me: {
     studentId: "s1",
@@ -69,7 +83,8 @@ export const seed = {
       },
     },
     journal: [
-      { id: "j1", date: "2026-11-20", text: "Talked to three people at the skate park about bike repairs. Everyone said fast and cheap matters most." },
+      { id: "j2", date: "2026-11-27", visibility: "mentor", unit: "Week 2 · Problem discovery", text: "Honestly I almost skipped the interviews. Talking to strangers is hard for me. But the second one went better than I expected.", comments: [] },
+      { id: "j1", date: "2026-11-20", visibility: "private", text: "Talked to three people at the skate park about bike repairs. Everyone said fast and cheap matters most." },
     ],
   },
 };

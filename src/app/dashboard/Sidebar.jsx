@@ -141,7 +141,7 @@ export function Sidebar() {
             Reset demo data
           </button>
           <Link
-            href="/login/staff"
+            href={role === "mentor" ? "/login/mentor" : "/login/staff"}
             onClick={() =>
               updateStore((d) => {
                 d.session = { role: "staff" };

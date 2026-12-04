@@ -13,6 +13,13 @@ const icons = {
       <path d="M20 5.5h-6.5a2 2 0 0 0-2 2V19a1.5 1.5 0 0 1 1.5-1.5H20z" />
     </>
   ),
+  community: (
+    <>
+      <circle cx="9" cy="9" r="3" />
+      <circle cx="16.5" cy="10" r="2.5" />
+      <path d="M3.5 19c.6-3 2.8-5 5.5-5s4.9 2 5.5 5M14 14.6c.8-.4 1.6-.6 2.5-.6 2.2 0 4 1.6 4.5 4" />
+    </>
+  ),
   journal: (
     <>
       <path d="M15.5 4.5 19.5 8.5 9 19H5v-4z" />
@@ -24,6 +31,7 @@ const icons = {
 const items = [
   { href: "/student", label: "Home", icon: "home" },
   { href: "/student/units", label: "Units", icon: "units" },
+  { href: "/student/community", label: "Community", icon: "community" },
   { href: "/student/journal", label: "Journal", icon: "journal" },
 ];
 
