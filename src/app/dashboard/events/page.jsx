@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { Suspense, useState } from "react";
+import { useSearchParams } from "next/navigation";
 import { Field, inputClass } from "@/components/ui";
 import { audienceOf, formatDate, newId, updateStore, useStore, useToday } from "@/lib/store";
 import { Drawer, PageHeader, StatusTabs, searchClass, selectClass } from "../parts";
@@ -39,17 +40,10 @@ const monthOf = (iso) => new Date(`${iso}T12:00:00`).toLocaleDateString("en-CA",
 
 // Add a new event, or edit and delete an existing one
 function EventDrawer({ open, event, onClose, onSave, onDelete }) {
-  const [form, setForm] = useState(blank);
+  // The parent gives this drawer a new key for each event, so the form starts fresh every time it opens
+  const [form, setForm] = useState(() => (event ? { ...blank, ...event, audience: audienceOf(event) } : blank));
   const [error, setError] = useState("");
   const [confirming, setConfirming] = useState(false);
-
-  // Load the event being edited (or a blank form) each time the drawer opens
-  useEffect(() => {
-    if (!open) return;
-    setForm(event ? { ...blank, ...event, audience: audienceOf(event) } : blank);
-    setError("");
-    setConfirming(false);
-  }, [open, event]);
 
   function submit(e) {
     e.preventDefault();
@@ -79,7 +73,7 @@ function EventDrawer({ open, event, onClose, onSave, onDelete }) {
       header={
         <div>
           <h2 className="text-xl font-bold">{event ? "Edit event" : "Add an event"}</h2>
-          <p className="text-sm text-ink-soft">Choose who sees it under "Who can see it".</p>
+          <p className="text-sm text-ink-soft">Choose who sees it under &ldquo;Who can see it&rdquo;.</p>
         </div>
       }
       footer={
@@ -218,18 +212,24 @@ function EventDrawer({ open, event, onClose, onSave, onDelete }) {
 }
 
 export default function EventsPage() {
+  // useSearchParams needs a Suspense boundary in the App Router
+  return (
+    <Suspense>
+      <Events />
+    </Suspense>
+  );
+}
+
+function Events() {
   const data = useStore();
   const now = useToday();
+  // The Overview "Add event" button links here with ?new=1
+  const startAdding = useSearchParams().get("new") === "1";
   const [when, setWhen] = useState("upcoming");
   const [type, setType] = useState("all");
   const [query, setQuery] = useState("");
   const [editingId, setEditingId] = useState(null);
-  const [adding, setAdding] = useState(false);
-
-  // The Overview "Add event" button links here with ?new=1
-  useEffect(() => {
-    if (new URLSearchParams(window.location.search).get("new") === "1") setAdding(true);
-  }, []);
+  const [adding, setAdding] = useState(startAdding);
 
   const isPast = (e) => now && e.date < now;
   const q = query.trim().toLowerCase();
@@ -359,6 +359,7 @@ export default function EventsPage() {
       )}
 
       <EventDrawer
+        key={editing ? editing.id : adding ? "new" : "closed"}
         open={adding || Boolean(editing)}
         event={editing}
         onClose={() => {

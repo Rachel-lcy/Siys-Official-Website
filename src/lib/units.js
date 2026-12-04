@@ -1,4 +1,8 @@
 // The 5-week Dream It · Plan It · Build It curriculum shown in the student area.
+
+// true: a unit opens once the one before it is complete. false: every unit is open from day one.
+// Confirm with SIYS which way the program runs.
+export const UNLOCK_IN_ORDER = true;
 export const units = [
   {
     id: "1",
@@ -6,6 +10,8 @@ export const units = [
     stage: "Dream it",
     title: "Identity and mindset",
     summary: "Turn your lived experience into your starting point.",
+    // What the student leaves the unit with
+    outcome: "Your strengths map",
     lesson: [
       "Under pressure, carbon becomes a diamond. The things you have been through are not a weakness, they are insight other people don't have.",
       "This week you will map your strengths, your passions and the problems you notice in your community.",
@@ -23,6 +29,8 @@ export const units = [
     stage: "Dream it",
     title: "Problem discovery",
     summary: "Find a real problem worth solving.",
+    // What the student leaves the unit with
+    outcome: "3 customer interviews",
     lesson: [
       "Every business starts with a problem. Good ideas come from listening, not guessing.",
       "This week you will talk to three people who have the problem you picked and write down what they say.",
@@ -40,6 +48,8 @@ export const units = [
     stage: "Plan it",
     title: "Strategy and money",
     summary: "Budgeting, pricing and your one-page plan.",
+    // What the student leaves the unit with
+    outcome: "A one-page business plan",
     lesson: [
       "A lean canvas fits your whole business on one page: the problem, your customers, your solution and how you make money.",
       "Pricing is a promise. Work out what it costs you to make one product or deliver one service, then decide what it is worth.",
@@ -57,6 +67,8 @@ export const units = [
     stage: "Plan it",
     title: "Your brand and pitch",
     summary: "Values, colours, logo and a 60-second pitch.",
+    // What the student leaves the unit with
+    outcome: "Your brand and 60-second pitch",
     lesson: [
       "You are a brand: a Blueprint, a Relationship, an Agreement, a Nature and something Distinctive.",
       "Pick two values that represent you, then one north star. Each value links to a colour, and those become your brand colours.",
@@ -74,6 +86,8 @@ export const units = [
     stage: "Build it",
     title: "Graduation showcase",
     summary: "Present your journey to judges and guests.",
+    // What the student leaves the unit with
+    outcome: "Your showcase presentation",
     lesson: [
       "The Tower Challenge taught you that it is not about how many times you fail. It is about trying again, and helping others succeed.",
       "On graduation day you present your personal dream, overall dream, your why, your values, your colours, your logo and your plan.",

@@ -51,8 +51,22 @@ export const seed = {
   me: {
     studentId: "s1",
     progress: {
-      "1": { done: true, answers: { 0: "Fixing bikes, explaining homework, planning group trips." } },
-      "2": { done: true, answers: {} },
+      "1": {
+        done: true,
+        answers: {
+          0: "Fixing bikes, explaining homework, planning group trips.",
+          1: "Moving schools twice taught me to make friends fast and ask for help.",
+          2: "Bike repairs near my area are slow and too expensive for students.",
+        },
+      },
+      "2": {
+        done: true,
+        answers: {
+          0: "Students and delivery riders who need their bike fixed the same day.",
+          1: "Three people at the skate park said fast and cheap matter most.",
+          2: "Most wait a week at a shop or stop riding until they can afford it.",
+        },
+      },
     },
     journal: [
       { id: "j1", date: "2026-11-20", text: "Talked to three people at the skate park about bike repairs. Everyone said fast and cheap matters most." },
