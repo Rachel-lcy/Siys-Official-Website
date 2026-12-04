@@ -15,10 +15,10 @@ const content = {
     position: "object-[45%_center]",
   },
   staff: {
-    bold: "Staff",
-    italic: "dashboard",
-    intro: "Review applications, manage events and support your cohorts.",
-    tags: ["Applications", "Events", "Cohorts"],
+    bold: "Team",
+    italic: "space",
+    intro: "For the SIYS team and mentors. You'll land in the space that matches your account.",
+    tags: ["Staff dashboard", "Mentor space", "Community"],
     photo: communityGroup,
     position: "object-[50%_center]",
   },
@@ -75,28 +75,31 @@ export function LoginScreen({ role }) {
 
         <div className="mx-auto flex w-full max-w-sm flex-1 flex-col justify-center gap-8 py-10">
           <div>
-            <h2 className="text-2xl font-bold">{role === "staff" ? "Staff login" : "Student login"}</h2>
+            <h2 className="text-2xl font-bold">{{ student: "Student login", staff: "Staff and mentor login" }[role]}</h2>
             <p className="mt-1 text-sm text-ink-soft">
-              {role === "staff" ? "For SIYS team members and facilitators." : "Use the email you applied with."}
+              {
+                {
+                  student: "Use the email you applied with.",
+                  staff: "For the SIYS team, facilitators and approved mentors.",
+                }[role]
+              }
             </p>
           </div>
           <div className="flex rounded-full bg-mist p-1 text-sm font-medium" role="tablist" aria-label="Login type">
-            <Link
-              href="/login"
-              role="tab"
-              aria-selected={role === "student"}
-              className={`flex-1 rounded-full py-2 text-center ${role === "student" ? "bg-purple text-white" : "hover:text-purple-deep"}`}
-            >
-              Student
-            </Link>
-            <Link
-              href="/login/staff"
-              role="tab"
-              aria-selected={role === "staff"}
-              className={`flex-1 rounded-full py-2 text-center ${role === "staff" ? "bg-purple text-white" : "hover:text-purple-deep"}`}
-            >
-              Staff
-            </Link>
+            {[
+              { r: "student", href: "/login", label: "Student" },
+              { r: "staff", href: "/login/staff", label: "Staff" },
+            ].map((t) => (
+              <Link
+                key={t.r}
+                href={t.href}
+                role="tab"
+                aria-selected={role === t.r}
+                className={`flex-1 rounded-full py-2 text-center ${role === t.r ? "bg-purple text-white" : "hover:text-purple-deep"}`}
+              >
+                {t.label}
+              </Link>
+            ))}
           </div>
           <LoginForm role={role} />
           {role === "student" && (
