@@ -69,16 +69,11 @@ export function MobileMenu({ links }) {
           </nav>
           <div className="mt-2 grid gap-2 border-t border-black/10 pt-3">
             <Link href="/apply" onClick={close} className="rounded-full bg-purple py-3.5 text-center text-sm font-bold text-white">
-              Join a program
+              Apply now
             </Link>
-            <div className="grid grid-cols-2 gap-2">
-              <Link href="/login" onClick={close} className="rounded-full border border-ink py-3 text-center text-sm font-medium">
-                Student login
-              </Link>
-              <Link href="/login/staff" onClick={close} className="rounded-full border border-black/15 py-3 text-center text-sm font-medium text-ink-soft">
-                Staff login
-              </Link>
-            </div>
+            <Link href="/login" onClick={close} className="rounded-full border border-ink py-3 text-center text-sm font-medium">
+              Log in
+            </Link>
           </div>
         </div>
       )}

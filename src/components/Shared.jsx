@@ -24,7 +24,7 @@ export function Logo({ variant = "compact" }) {
   );
 }
 
-export function Nav({divider = true}) {
+export function Nav({ divider = true }) {
   const links = [
     { href: "/#program", label: "Programs" },
     { href: "/#stories", label: "Stories" },
@@ -33,8 +33,8 @@ export function Nav({divider = true}) {
   ];
   return (
     <header
-      className={`relative flex items-center justify-between gap-6  px-6 py-5 md:px-10 md:py-6 ${
-      divider ? "after:absolute after:inset-x-6 after:bottom-0 after:h-px after:bg-ink/10 md:after:inset-x-10" : ""
+      className={`relative flex items-center justify-between gap-6 px-6 py-5 md:px-10 md:py-6 ${
+        divider ? "after:absolute after:inset-x-6 after:bottom-0 after:h-px after:bg-ink/10 md:after:inset-x-10" : ""
       }`}
     >
       <Logo variant="full" />
@@ -46,11 +46,15 @@ export function Nav({divider = true}) {
         ))}
       </nav>
       <div className="flex items-center gap-2">
+        {/* One login for everyone: the page has Student and Staff tabs, and mentors use Staff */}
+        <Link href="/login" className="hidden rounded-full px-4 py-2 text-sm font-medium hover:bg-black/5 sm:block">
+          Log in
+        </Link>
         <Link
-          href="/login"
-          className="rounded-full border border-ink px-5 py-2 text-sm font-medium hover:bg-ink hover:text-white max-[359px]:hidden"
+          href="/apply"
+          className="whitespace-nowrap rounded-full bg-purple px-4 py-2 text-sm font-bold text-white hover:bg-purple-deep max-[389px]:hidden sm:px-5"
         >
-          Student login
+          Apply now
         </Link>
         <MobileMenu links={links} />
       </div>
@@ -112,7 +116,7 @@ export function Footer() {
         <div className="space-y-2 text-sm">
           <p className="font-medium text-white">Accounts</p>
           <Link href="/login" className="block hover:text-white">Student login</Link>
-          <Link href="/login/staff" className="block hover:text-white">Staff login</Link>
+          <Link href="/login/staff" className="block hover:text-white">Staff and mentor login</Link>
           <p className="pt-4 text-white/50">Calgary, Alberta</p>
         </div>
       </div>
