@@ -5,14 +5,9 @@ import { StickyNav } from "@/components/StickyNav";
 import { IconArrow } from "@/components/Icons";
 import { units } from "@/lib/units";
 import { NEXT_COHORT, cohortStartLabel } from "@/lib/program";
-import dreamImage from "@/assets/program/dream.webp";
 import buildImage from "@/assets/program/build.webp";
 import sessionImage from "@/assets/program/dpb-session.webp";
-import week1 from "@/assets/program/weeks/week-1.webp";
-import week2 from "@/assets/program/weeks/week-2.webp";
-import week3 from "@/assets/program/weeks/week-3.webp";
-import week4 from "@/assets/program/weeks/week-4.webp";
-import week5 from "@/assets/program/weeks/week-5.webp";
+import dreamImage from "@/assets/program/dream.webp";
 import mentorSession from "@/assets/photos/mentor-session.webp";
 
 export const metadata = {
@@ -40,14 +35,6 @@ const audience = [
 // Stage colour, used for the tag and the "You leave with" box
 const stageTone = { "Dream it": "bg-lilac", "Plan it": "bg-sky", "Build it": "bg-peach" };
 
-// One real SIYS photo per week (shown behind each card)
-const weekPhotos = {
-  1: { src: week1, alt: "A mentor talking with youth around a table", position: "object-center" },
-  2: { src: week2, alt: "Founder Moose Abdel high-fiving a participant", position: "object-[center_30%]" },
-  3: { src: week3, alt: "Youth working on laptops during a SIYS session", position: "object-center" },
-  4: { src: week4, alt: "A SIYS cohort smiling together", position: "object-[center_40%]" },
-  5: { src: week5, alt: "Graduates holding certificates at the ceremony", position: "object-center" },
-};
 
 const formats = [
   {
@@ -221,40 +208,22 @@ export default function DreamPlanBuildPage() {
             <p className="max-w-sm text-ink-soft">Each week ends with something real you can keep. Here&rsquo;s what you walk away with.</p>
           </div>
 
+          {/* Text-only on purpose: this is the part people scan, so no photos here */}
           <ol className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
-            {units.map((u) => {
-              const photo = weekPhotos[u.week];
-              return (
-                <li key={u.id} className={`group flex flex-col overflow-hidden rounded-[24px] ${stageTone[u.stage]}`}>
-                  {/* Photo on top, bright and un-darkened */}
-                  <div className="relative aspect-[4/3] overflow-hidden bg-ink">
-                    {photo && (
-                      <Image
-                        src={photo.src}
-                        alt={photo.alt}
-                        fill
-                        sizes="(min-width: 1024px) 20vw, (min-width: 640px) 50vw, 100vw"
-                        className={`object-cover transition-transform duration-500 group-hover:scale-105 ${photo.position}`}
-                      />
-                    )}
-                    <span className="absolute left-3 top-3 rounded-full bg-white/90 px-2.5 py-1 text-xs font-bold uppercase tracking-wider text-ink">
-                      Week {u.week}
-                    </span>
-                  </div>
-
-                  {/* Stage colour block with the text */}
-                  <div className="flex flex-1 flex-col p-5">
-                    <span className="self-start rounded-full bg-white/70 px-2.5 py-1 text-xs font-bold uppercase tracking-wider">{u.stage}</span>
-                    <h3 className="headline mt-4 text-2xl">{u.title}</h3>
-                    <p className="mt-2 flex-1 text-sm leading-relaxed text-ink-soft">{u.summary}</p>
-                    <p className="mt-5 rounded-2xl bg-white px-3 py-2.5 text-sm">
-                      <span className="block text-xs text-ink-soft">You leave with</span>
-                      <span className="font-bold">{u.outcome}</span>
-                    </p>
-                  </div>
-                </li>
-              );
-            })}
+            {units.map((u) => (
+              <li key={u.id} className={`flex flex-col rounded-[24px] p-5 ${stageTone[u.stage]}`}>
+                <div className="flex items-center justify-between text-xs font-bold uppercase tracking-wider">
+                  <span>Week {u.week}</span>
+                  <span className="rounded-full bg-white/70 px-2.5 py-1">{u.stage}</span>
+                </div>
+                <h3 className="headline mt-6 text-2xl">{u.title}</h3>
+                <p className="mt-2 flex-1 text-sm leading-relaxed text-ink-soft">{u.summary}</p>
+                <p className="mt-5 rounded-2xl bg-white px-3 py-2.5 text-sm">
+                  <span className="block text-xs text-ink-soft">You leave with</span>
+                  <span className="font-bold">{u.outcome}</span>
+                </p>
+              </li>
+            ))}
           </ol>
         </section>
 
@@ -301,71 +270,65 @@ export default function DreamPlanBuildPage() {
           </div>
         </section>
 
-        {/* 05 MENTORS */}
-        <section id="mentors" className="mx-3 mt-3 scroll-mt-24 grid overflow-hidden rounded-[28px] bg-lilac md:mx-6 lg:grid-cols-2">
-          <div className="relative min-h-72">
-            <Image
-              src={mentorSession}
-              alt="A SIYS mentor working one-on-one with a young participant"
-              fill
-              placeholder="blur"
-              sizes="(min-width: 1024px) 50vw, 100vw"
-              className="object-cover"
-            />
-          </div>
-          <div className="space-y-5 px-6 py-12 md:px-12 md:py-16">
-            <h2 className="text-4xl md:text-5xl">
-              <span className="headline block">A mentor</span>
-              <span className="headline-italic block">in your corner</span>
-            </h2>
-            <p className="leading-relaxed text-ink-soft">
-              Every participant is matched with a mentor for 1-on-1 check-ins. Our mentors come from business,
-              corrections and community service, and many have walked a road like yours.
-            </p>
-            <ul className="space-y-2 text-sm">
-              <li>✓ Weekly check-ins on your progress and ideas</li>
-              <li>✓ Honest feedback before your pitch</li>
-              <li>✓ Introductions to people who can help next</li>
-            </ul>
-            <Link href="/volunteer" className="inline-flex items-center gap-2 text-sm font-bold text-purple-deep hover:underline">
-              Want to mentor? Volunteer with us <IconArrow />
-            </Link>
-          </div>
-        </section>
+        {/* 05 MENTOR + GRADUATION: two equal cards in one section, then the impact numbers */}
+        <section id="mentors" className="mx-3 mt-3 scroll-mt-24 rounded-[28px] bg-white px-6 py-14 md:mx-6 md:px-12 md:py-20">
+          <h2 className="text-4xl md:text-5xl">
+            <span className="headline block">You won&rsquo;t</span>
+            <span className="headline-italic block">do it alone</span>
+          </h2>
 
-        {/* 06 GRADUATION + IMPACT */}
-        <section className="mx-3 mt-3 rounded-[28px] bg-ink px-6 py-14 text-white md:mx-6 md:px-12 md:py-20">
-          <div className="grid items-center gap-10 lg:grid-cols-2">
-            <div className="relative aspect-[4/3] overflow-hidden rounded-[24px]">
-              <Image
-                src={buildImage}
-                alt="A young woman pitching her venture at a SIYS graduation showcase"
-                fill
-                placeholder="blur"
-                sizes="(min-width: 1024px) 45vw, 100vw"
-                className="object-cover object-[70%_center]"
-              />
-            </div>
-            <div className="space-y-5">
-              <p className="text-xs font-bold uppercase tracking-wider text-spark">Week 5</p>
-              <h2 className="text-4xl md:text-5xl">
-                <span className="headline block">Graduate on</span>
-                <span className="headline-italic block text-spark">stage</span>
-              </h2>
-              <p className="leading-relaxed text-white/75">
-                At the Entrepreneurial Graduation Ceremony you present your journey and your idea to community judges,
-                family and guests. Then you join the SIYS alumni network.
-              </p>
-              <dl className="grid grid-cols-2 gap-3 pt-2">
-                {stats.map((s) => (
-                  <div key={s.label} className="rounded-2xl bg-white/10 p-4">
-                    <dt className="text-xs text-white/60">{s.label}</dt>
-                    <dd className="text-3xl font-black tracking-tight">{s.value}</dd>
-                  </div>
-                ))}
-              </dl>
-            </div>
+          <div className="mt-10 grid gap-3 lg:grid-cols-2">
+            <article className="flex flex-col overflow-hidden rounded-[24px] bg-lilac">
+              <div className="relative aspect-[16/9]">
+                <Image src={mentorSession} alt="A SIYS mentor working one-on-one with a young participant" fill placeholder="blur" sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover" />
+              </div>
+              <div className="flex flex-1 flex-col p-6 md:p-8">
+                <p className="text-xs font-bold uppercase tracking-wider text-purple-deep">All 5 weeks</p>
+                <h3 className="headline mt-2 text-3xl">A mentor in your corner</h3>
+                <p className="mt-3 leading-relaxed text-ink-soft">
+                  You&rsquo;re matched with a mentor for 1-on-1 check-ins. Our mentors come from business, corrections and
+                  community service, and many have walked a road like yours.
+                </p>
+                <ul className="mt-4 space-y-1.5 text-sm">
+                  <li>✓ Weekly check-ins on your progress</li>
+                  <li>✓ Honest feedback before your pitch</li>
+                  <li>✓ Introductions to people who can help next</li>
+                </ul>
+                <Link href="/volunteer" className="mt-auto inline-flex items-center gap-2 pt-6 text-sm font-bold text-purple-deep hover:underline">
+                  Want to mentor? Volunteer with us <IconArrow />
+                </Link>
+              </div>
+            </article>
+
+            <article className="flex flex-col overflow-hidden rounded-[24px] bg-peach">
+              <div className="relative aspect-[16/9]">
+                <Image src={buildImage} alt="A young woman pitching her venture at a SIYS graduation showcase" fill placeholder="blur" sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover object-[70%_center]" />
+              </div>
+              <div className="flex flex-1 flex-col p-6 md:p-8">
+                <p className="text-xs font-bold uppercase tracking-wider text-[#9a3412]">Week 5</p>
+                <h3 className="headline mt-2 text-3xl">Graduate on stage</h3>
+                <p className="mt-3 leading-relaxed text-ink-soft">
+                  At the Entrepreneurial Graduation Ceremony you present your journey and your idea to community judges,
+                  family and guests.
+                </p>
+                <ul className="mt-4 space-y-1.5 text-sm">
+                  <li>✓ Pitch your idea to community judges</li>
+                  <li>✓ Celebrate with family and guests</li>
+                  <li>✓ Join the SIYS alumni network</li>
+                </ul>
+              </div>
+            </article>
           </div>
+
+          {/* Impact numbers as one slim row */}
+          <dl className="mt-3 grid grid-cols-2 divide-ink/10 rounded-[24px] bg-ink px-2 py-5 text-white md:grid-cols-4 md:divide-x">
+            {stats.map((s) => (
+              <div key={s.label} className="px-4 py-2 text-center">
+                <dd className="text-3xl font-black tracking-tight md:text-4xl">{s.value}</dd>
+                <dt className="mt-1 text-xs text-white/60">{s.label}</dt>
+              </div>
+            ))}
+          </dl>
         </section>
 
         {/* 07 PARTNERS */}
@@ -411,7 +374,9 @@ export default function DreamPlanBuildPage() {
 
         {/* 09 FINAL CTA */}
         <section className="relative mx-3 my-3 overflow-hidden rounded-[28px] bg-purple px-6 py-16 text-center text-white md:mx-6">
-          <Image src={dreamImage} alt="" fill sizes="100vw" className="object-cover opacity-15" />
+          {/* Faint classroom photo as texture; the purple glow keeps the centre clean for the text */}
+          <Image src={dreamImage} alt="" fill sizes="100vw" className="object-cover opacity-20 mix-blend-luminosity" />
+          <div aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(91,46,255,0.9)_0%,rgba(91,46,255,0.55)_60%,rgba(91,46,255,0.35)_100%)]" />
           <div className="relative mx-auto max-w-2xl space-y-6">
             <h2 className="text-4xl md:text-6xl">
               <span className="headline block">Your idea starts</span>
