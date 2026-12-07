@@ -103,9 +103,12 @@ const board = [
   { name: "Tracy Borreson", role: "Head of HR", focus: "Brand strategy and authentic marketing", photo: pTracy },
   { name: "Anthony G. Cameron", role: "Secretary", focus: "Legal advisory and corporate governance", photo: pAnthony },
   { name: "Natheer Hay", role: "Treasurer", focus: "Civic leadership and philanthropic development", photo: pNatheer },
-  { name: "Teigan Kopec", role: "Director", photo: pTeigan },
-  { name: "Abdul Basit Ahmed", role: "Director", photo: pAbdul },
-  { name: "Dr. Shirley Steinberg", role: "Director", photo: pShirley },
+];
+
+const boardMembers = [
+  { name: "Teigan Kopec", role: "Board member", focus: "Youth advocacy and public policy", photo: pTeigan },
+  { name: "Abdul Basit Ahmed", role: "Board member", focus: "Technology architecture and digital systems", photo: pAbdul },
+  { name: "Dr. Shirley Steinberg", role: "Board member", focus: "Youth studies and transformative pedagogy", photo: pShirley },
 ];
 
 const communityReport = {
@@ -144,6 +147,21 @@ function LinkedIn({ href, name, light = false }) {
     >
       in
     </a>
+  );
+}
+
+function BoardCard({ person: p }) {
+  // Phones: photo left, text right (one per row). Larger screens: centred card.
+  return (
+    <li className="flex items-center gap-4 rounded-[24px] border border-white/10 p-4 sm:flex-col sm:gap-0 sm:p-5 sm:text-center">
+      <Image src={p.photo} alt={`Portrait of ${p.name}`} placeholder="blur" sizes="96px" className="h-16 w-16 shrink-0 rounded-full object-cover sm:h-20 sm:w-20" />
+      <div className="min-w-0 flex-1 sm:flex sm:flex-col sm:items-center">
+        <p className="text-xs font-bold uppercase tracking-wider text-spark sm:mt-4">{p.role}</p>
+        <p className="mt-1 font-bold leading-tight">{p.name}</p>
+        <p className="mt-1 text-xs text-white/60 sm:text-sm">{p.focus}</p>
+        <div className="mt-3 empty:hidden"><LinkedIn href={p.linkedin} name={p.name} light /></div>
+      </div>
+    </li>
   );
 }
 
@@ -434,14 +452,15 @@ export default function AboutPage() {
               ))}
             </ul>
 
-            <ul className="mt-3 grid grid-cols-2 gap-x-3 gap-y-6 rounded-[24px] border border-white/10 p-5 sm:grid-cols-3 lg:grid-cols-7">
+            {/* Officers and leads (4), then board members (3). Same card everywhere so rows line up. */}
+            <ul className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
               {board.map((p) => (
-                <li key={p.name} className="text-center">
-                  <Image src={p.photo} alt={`Portrait of ${p.name}`} placeholder="blur" sizes="96px" className="mx-auto h-20 w-20 rounded-full object-cover" />
-                  <p className="mt-3 text-sm font-bold leading-tight">{p.name}</p>
-                  <p className="mt-1 text-xs text-spark">{p.role}</p>
-                  {p.focus && <p className="mt-1 hidden text-xs text-white/55 sm:block">{p.focus}</p>}
-                </li>
+                <BoardCard key={p.name} person={p} />
+              ))}
+            </ul>
+            <ul className="mt-3 grid gap-3 sm:grid-cols-3">
+              {boardMembers.map((p) => (
+                <BoardCard key={p.name} person={p} />
               ))}
             </ul>
           </div>
