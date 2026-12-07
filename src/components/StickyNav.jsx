@@ -18,7 +18,7 @@ export function StickyNav({ links }) {
     window.addEventListener("scroll", onScroll, { passive: true });
 
     // Highlight the link for the section currently on screen
-    const ids = links.map((l) => l.href.split("#")[1]).filter(Boolean);
+    const ids = links.map((l) => l.section ?? l.href.split("#")[1]).filter(Boolean);
     const sections = ids.map((id) => document.getElementById(id)).filter(Boolean);
     const observer = new IntersectionObserver(
       (entries) => entries.forEach((e) => e.isIntersecting && setActive(e.target.id)),
@@ -46,7 +46,7 @@ export function StickyNav({ links }) {
         </Link>
         <nav aria-label="Sections" className="hidden gap-1 text-sm md:flex">
           {links.map((l) => {
-            const on = active && l.href.endsWith(`#${active}`);
+            const on = active && (l.section ?? l.href.split("#")[1]) === active;
             return (
               <Link
                 key={l.label}

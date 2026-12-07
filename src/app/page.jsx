@@ -108,9 +108,14 @@ export default function Home() {
             <p className="leading-relaxed text-white/75">
               Our flagship 5-week journey takes youth from an idea to a pitch, with a mentor beside them the whole way.
             </p>
-            <Link href="/apply" className="inline-flex items-center gap-2 rounded-full bg-spark px-6 py-3 text-sm font-bold text-ink transition-colors hover:bg-white">
-              Apply for the next cohort <IconArrow />
-            </Link>
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
+              <Link href="/apply" className="inline-flex items-center gap-2 rounded-full bg-spark px-6 py-3 text-sm font-bold text-ink transition-colors hover:bg-white">
+                Apply for the next cohort <IconArrow />
+              </Link>
+              <Link href="/programs/dream-plan-build" className="text-sm font-bold text-white underline decoration-spark decoration-2 underline-offset-4 hover:text-spark">
+                Full program details
+              </Link>
+            </div>
           </div>
         </div>
 

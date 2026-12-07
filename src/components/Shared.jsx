@@ -25,13 +25,16 @@ export function Logo({ variant = "compact" }) {
 }
 
 export const NAV_LINKS = [
-  { href: "/#program", label: "Programs" },
+  // Programs opens the full Dream It · Plan It · Build It page. `section` lets the
+  // home page sticky bar still highlight it while the #program section is on screen.
+  { href: "/programs/dream-plan-build", label: "Programs", section: "program" },
   { href: "/#stories", label: "Stories" },
   { href: "/#why", label: "About us" },
   { href: "/#get-involved", label: "Get involved" },
 ];
 
-export function Nav({ divider = true }) {
+// current: label of the page you're on (e.g. "Programs"), so its link is highlighted
+export function Nav({ divider = true, current }) {
   const links = NAV_LINKS;
   return (
     <header
@@ -42,7 +45,12 @@ export function Nav({ divider = true }) {
       <Logo variant="full" />
       <nav aria-label="Main" className="hidden gap-10 text-sm md:flex">
         {links.map((l) => (
-          <Link key={l.label} href={l.href} className="hover:text-cyan-deep">
+          <Link
+            key={l.label}
+            href={l.href}
+            aria-current={current === l.label ? "page" : undefined}
+            className={current === l.label ? "font-bold text-purple-deep underline decoration-2 underline-offset-8" : "hover:text-cyan-deep"}
+          >
             {l.label}
           </Link>
         ))}
@@ -109,7 +117,7 @@ export function Footer() {
         </div>
         <div className="space-y-2 text-sm">
           <p className="font-medium text-white">Explore</p>
-          <Link href="/#program" className="block hover:text-white">Programs</Link>
+          <Link href="/programs/dream-plan-build" className="block hover:text-white">Programs</Link>
           <Link href="/#stories" className="block hover:text-white">Stories</Link>
           <Link href="/apply" className="block hover:text-white">Apply</Link>
           <Link href="/volunteer" className="block hover:text-white">Volunteer</Link>
