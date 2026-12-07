@@ -78,7 +78,7 @@ export function ArtPlan() {
       <circle cx="18" cy="88" r="7" fill="#ffffff" stroke="#231212" strokeWidth="3" />
       <circle cx="64" cy="58" r="7" fill="#ffffff" stroke="#231212" strokeWidth="3" />
       <circle cx="110" cy="28" r="7" fill="#ffffff" stroke="#231212" strokeWidth="3" />
-      <path d="M142 14c-7 0-12 5-12 11 0 8 12 19 12 19s12-11 12-19c0-6-5-11-12-11z" fill="#7455e8" stroke="#231212" strokeWidth="3" strokeLinejoin="round" />
+      <path d="M142 14c-7 0-12 5-12 11 0 8 12 19 12 19s12-11 12-19c0-6-5-11-12-11z" fill="#5b2eff" stroke="#231212" strokeWidth="3" strokeLinejoin="round" />
       <circle cx="142" cy="25" r="3.5" fill="#ffffff" />
     </svg>
   );
@@ -90,7 +90,7 @@ export function ArtBuild() {
     <svg viewBox="0 0 160 110" className="h-28 w-full" aria-hidden="true">
       <rect x="44" y="78" width="72" height="20" rx="4" fill="#ffffff" stroke="#231212" strokeWidth="3" />
       <rect x="54" y="56" width="52" height="20" rx="4" fill="#ffffff" stroke="#231212" strokeWidth="3" />
-      <rect x="64" y="34" width="32" height="20" rx="4" fill="#7455e8" stroke="#231212" strokeWidth="3" />
+      <rect x="64" y="34" width="32" height="20" rx="4" fill="#5b2eff" stroke="#231212" strokeWidth="3" />
       <path d="M80 12v20" stroke="#231212" strokeWidth="3" strokeLinecap="round" />
       <path d="M80 12l16 6-16 6" fill="#ffffff" stroke="#231212" strokeWidth="3" strokeLinejoin="round" />
       <path d="M24 98h112" stroke="#231212" strokeWidth="3" strokeLinecap="round" />

@@ -82,6 +82,9 @@ export function MobileMenu({ links }) {
             <Link href="/apply" onClick={close} className="rounded-full bg-purple py-3.5 text-center text-sm font-bold text-white">
               Apply free
             </Link>
+            <Link href="/donate" onClick={close} className="rounded-full bg-[#fde7f0] py-3 text-center text-sm font-bold text-[#c2185b]">
+              ♥ Donate
+            </Link>
             <Link href="/login" onClick={close} className="rounded-full border border-ink py-3 text-center text-sm font-medium">
               Log in
             </Link>

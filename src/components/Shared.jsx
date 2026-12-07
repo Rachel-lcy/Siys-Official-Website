@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { MobileMenu } from "./MobileMenu";
+import { IconHeart } from "./Icons";
 import logoFull from "@/assets/brand/siys-logo-full.png";
 import logoIcon from "@/assets/brand/siys-icon.png";
 import logoIconLight from "@/assets/brand/siys-icon-light.png";
@@ -100,6 +101,15 @@ export function Nav({ divider = true, current }) {
         })}
       </nav>
       <div className="flex items-center gap-2">
+        {/* Every program is free for youth, so Donate always has a place in the header */}
+        <Link
+          href="/donate"
+          aria-current={current === "Donate" ? "page" : undefined}
+          className="hidden items-center gap-1.5 rounded-full px-3 py-2 text-sm font-bold text-[#c2185b] hover:bg-[#fde7f0] lg:inline-flex"
+        >
+          <IconHeart width="16" height="16" className="fill-current" />
+          Donate
+        </Link>
         {/* One login for everyone: the page has Student and Staff tabs, and mentors use Staff */}
         <Link href="/login" className="hidden rounded-full px-4 py-2 text-sm font-medium hover:bg-black/5 sm:block">
           Log in
@@ -166,7 +176,7 @@ export function Footer() {
           <Link href="/about" className="block hover:text-white">About us</Link>
           <Link href="/apply" className="block hover:text-white">Apply</Link>
           <Link href="/volunteer" className="block hover:text-white">Volunteer</Link>
-          <Link href="/#get-involved" className="block hover:text-white">Donate</Link>
+          <Link href="/donate" className="block hover:text-white">Donate</Link>
         </div>
         <div className="space-y-2 text-sm">
           <p className="font-medium text-white">Accounts</p>
