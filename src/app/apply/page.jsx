@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { FormPage } from "@/components/FormPage";
 import { ApplyForm } from "./ApplyForm";
 import { Footer } from "@/components/Shared";
@@ -5,7 +6,13 @@ import youthWorkshop from "@/assets/photos/youth-workshop.webp";
 
 export const metadata = { title: "Apply | SIYS" };
 
-export default function ApplyPage() {
+// Reads ?program= from the URL (e.g. /apply?program=financial-ai) to preselect the program.
+async function ApplyFormFromUrl({ searchParams }) {
+  const { program } = await searchParams;
+  return <ApplyForm initialProgram={program} />;
+}
+
+export default function ApplyPage({ searchParams }) {
   return (
     <>
       <FormPage
@@ -30,7 +37,9 @@ export default function ApplyPage() {
           },
         ]}
       >
-        <ApplyForm />
+        <Suspense fallback={<ApplyForm />}>
+          <ApplyFormFromUrl searchParams={searchParams} />
+        </Suspense>
       </FormPage>
       <Footer />
     </>

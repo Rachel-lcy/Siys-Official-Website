@@ -1,5 +1,6 @@
 "use client";
 
+import { shortProgram } from "@/lib/program";
 import Link from "next/link";
 import { DemoNote, StatusPill } from "@/components/ui";
 import { formatDate, useStore, useToday } from "@/lib/store";
@@ -12,7 +13,6 @@ function daysBetween(from, to) {
   return Math.round((new Date(`${to}T12:00:00`) - new Date(`${from}T12:00:00`)) / 86400000);
 }
 
-const shortProgram = (p = "") => (p.startsWith("5-Day") ? "5-Day" : "5-Week");
 
 const stages = [
   { key: "new", label: "New", color: "bg-purple" },

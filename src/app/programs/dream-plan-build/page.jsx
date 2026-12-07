@@ -7,6 +7,7 @@ import { units } from "@/lib/units";
 import { NEXT_COHORT, cohortStartLabel } from "@/lib/program";
 import dreamImage from "@/assets/program/dream.webp";
 import buildImage from "@/assets/program/build.webp";
+import sessionImage from "@/assets/program/dpb-session.webp";
 import mentorSession from "@/assets/photos/mentor-session.webp";
 
 export const metadata = {
@@ -120,7 +121,11 @@ export default function DreamPlanBuildPage() {
 
       <main>
         {/* 01 HERO + QUICK FACTS */}
-        <section className="mx-3 mt-3 overflow-hidden rounded-[28px] bg-ink px-6 py-14 text-white md:mx-6 md:px-12 md:py-20">
+        <section className="relative mx-3 mt-3 overflow-hidden rounded-[28px] bg-ink px-6 py-14 text-white md:mx-6 md:px-12 md:py-20">
+          {/* Background photo: a real "Save, Plan, Build" session. Dark gradient keeps the text readable. */}
+          <Image src={sessionImage} alt="" fill priority placeholder="blur" sizes="100vw" className="object-cover object-[center_35%]" />
+          <div aria-hidden="true" className="absolute inset-0 bg-ink/85 lg:bg-transparent lg:bg-gradient-to-r lg:from-ink lg:via-ink/85 lg:to-ink/40" />
+          <div className="relative">
           <nav aria-label="Breadcrumb" className="text-sm text-white/60">
             <Link href="/" className="hover:text-white">Home</Link>
             <span aria-hidden="true"> / </span>
@@ -167,6 +172,7 @@ export default function DreamPlanBuildPage() {
                 Ends with the <strong>Entrepreneurial Graduation Ceremony</strong>, where you present to judges, family and community.
               </p>
             </div>
+          </div>
           </div>
         </section>
 

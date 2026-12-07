@@ -27,9 +27,29 @@ export function Logo({ variant = "compact" }) {
 export const NAV_LINKS = [
   // Programs opens the full Dream It · Plan It · Build It page. `section` lets the
   // home page sticky bar still highlight it while the #program section is on screen.
-  { href: "/programs/dream-plan-build", label: "Programs", section: "program" },
+  {
+    href: "/programs/dream-plan-build",
+    label: "Programs",
+    section: "program",
+    children: [
+      { href: "/programs/dream-plan-build", label: "Dream It · Plan It · Build It", note: "Flagship · 5 weeks · ages 14 to 25" },
+      { href: "/programs/financial-ai-literacy", label: "Financial & AI Literacy Edition", note: "Money skills and smart, safe AI" },
+      { href: "/programs/myyac", label: "MYYAC mentoring", note: "For youth and young adults from care" },
+    ],
+  },
   { href: "/#stories", label: "Stories" },
-  { href: "/#why", label: "About us" },
+  {
+    href: "/about",
+    label: "About us",
+    section: "why",
+    // Dropdown on desktop, indented list in the phone menu
+    children: [
+      { href: "/about#story", label: "Our story", note: "From the basketball court to a movement" },
+      { href: "/about#culture", label: "Our culture", note: "5 core values and community care" },
+      { href: "/about#team", label: "Team and board", note: "The people behind SIYS" },
+      { href: "/about#reports", label: "Reports and financials", note: "Impact and financial statements" },
+    ],
+  },
   { href: "/#get-involved", label: "Get involved" },
 ];
 
@@ -44,16 +64,40 @@ export function Nav({ divider = true, current }) {
     >
       <Logo variant="full" />
       <nav aria-label="Main" className="hidden gap-10 text-sm md:flex">
-        {links.map((l) => (
-          <Link
-            key={l.label}
-            href={l.href}
-            aria-current={current === l.label ? "page" : undefined}
-            className={current === l.label ? "font-bold text-purple-deep underline decoration-2 underline-offset-8" : "hover:text-cyan-deep"}
-          >
-            {l.label}
-          </Link>
-        ))}
+        {links.map((l) => {
+          const linkClass =
+            current === l.label ? "font-bold text-purple-deep underline decoration-2 underline-offset-8" : "hover:text-cyan-deep";
+          if (!l.children) {
+            return (
+              <Link key={l.label} href={l.href} aria-current={current === l.label ? "page" : undefined} className={linkClass}>
+                {l.label}
+              </Link>
+            );
+          }
+          // Opens on hover and on keyboard focus, no JavaScript needed
+          return (
+            <div key={l.label} className="group relative">
+              <Link href={l.href} aria-current={current === l.label ? "page" : undefined} className={`inline-flex items-center gap-1 ${linkClass}`}>
+                {l.label}
+                <svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true" className="transition-transform group-hover:rotate-180 group-focus-within:rotate-180">
+                  <path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+                </svg>
+              </Link>
+              <div className="invisible absolute left-1/2 top-full z-50 w-80 -translate-x-1/2 pt-4 opacity-0 transition-all duration-150 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
+                <ul className="rounded-[20px] bg-white p-2 shadow-[0_24px_50px_-20px_rgba(35,18,18,0.45)] ring-1 ring-black/5">
+                  {l.children.map((c) => (
+                    <li key={c.href}>
+                      <Link href={c.href} className="block rounded-2xl px-4 py-3 hover:bg-lilac">
+                        <span className="block font-bold">{c.label}</span>
+                        <span className="block text-xs text-ink-soft">{c.note}</span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          );
+        })}
       </nav>
       <div className="flex items-center gap-2">
         {/* One login for everyone: the page has Student and Staff tabs, and mentors use Staff */}
@@ -119,6 +163,7 @@ export function Footer() {
           <p className="font-medium text-white">Explore</p>
           <Link href="/programs/dream-plan-build" className="block hover:text-white">Programs</Link>
           <Link href="/#stories" className="block hover:text-white">Stories</Link>
+          <Link href="/about" className="block hover:text-white">About us</Link>
           <Link href="/apply" className="block hover:text-white">Apply</Link>
           <Link href="/volunteer" className="block hover:text-white">Volunteer</Link>
           <Link href="/#get-involved" className="block hover:text-white">Donate</Link>

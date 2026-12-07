@@ -1,12 +1,12 @@
 "use client";
 
+import { shortProgram } from "@/lib/program";
 import { useState } from "react";
 import { StatusPill } from "@/components/ui";
 import { formatDate, updateStore, useStore } from "@/lib/store";
 import { Avatar, Drawer, PageHeader, StatusButtons, StatusTabs, searchClass, selectClass, tone } from "../parts";
 
 const statuses = ["all", "new", "reviewing", "accepted", "declined"];
-const shortProgram = (p = "") => (p.startsWith("5-Day") ? "5-Day" : "5-Week");
 function toCsv(rows) {
   const cols = ["name", "email", "phone", "age", "city", "program", "heard", "reason", "guardian", "status", "submitted"];
   const esc = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
@@ -173,6 +173,7 @@ export function Applications() {
           <option value="all">All formats</option>
           <option value="5-Week">5-Week</option>
           <option value="5-Day">5-Day</option>
+          <option value="Financial & AI">Financial &amp; AI</option>
         </select>
         <select aria-label="Age" value={age} onChange={(e) => setAge(e.target.value)} className={selectClass}>
           <option value="all">All ages</option>

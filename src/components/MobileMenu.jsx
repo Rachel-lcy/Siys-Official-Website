@@ -53,7 +53,7 @@ export function MobileMenu({ links }) {
         <div
           id="mobile-menu"
           ref={panelRef}
-          className="absolute inset-x-3 top-[4.75rem] z-50 rounded-[24px] bg-white p-3 shadow-[0_24px_50px_-20px_rgba(35,18,18,0.45)] ring-1 ring-black/5"
+          className="absolute inset-x-3 top-[4.75rem] z-50 max-h-[calc(100dvh-6rem)] overflow-y-auto rounded-[24px] bg-white p-3 shadow-[0_24px_50px_-20px_rgba(35,18,18,0.45)] ring-1 ring-black/5"
         >
           <nav aria-label="Mobile">
             <ul>
@@ -63,6 +63,17 @@ export function MobileMenu({ links }) {
                     {l.label}
                     <span aria-hidden="true" className="text-purple">→</span>
                   </Link>
+                  {l.children && (
+                    <ul className="mb-2 ml-4 border-l-2 border-lilac pl-3">
+                      {l.children.map((c) => (
+                        <li key={c.href}>
+                          <Link href={c.href} onClick={close} className="block rounded-xl px-3 py-2 text-sm font-medium text-ink-soft hover:bg-paper hover:text-ink">
+                            {c.label}
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
                 </li>
               ))}
             </ul>

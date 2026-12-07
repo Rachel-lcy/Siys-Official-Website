@@ -5,13 +5,20 @@ import Link from "next/link";
 import { Field, inputClass } from "@/components/ui";
 import { newId, today, updateStore } from "@/lib/store";
 
+// Program choices. `?program=financial-ai` in the URL preselects the Financial & AI edition.
+export const PROGRAM_OPTIONS = {
+  weekly: "Dream It · Plan It · Build It: 5-Week Weekly (1 session a week)",
+  intensive: "Dream It · Plan It · Build It: 5-Day Intensive (1 hour a day)",
+  "financial-ai": "DPB Financial & AI Literacy Edition (5 weeks)",
+};
+
 const empty = {
   name: "",
   email: "",
   phone: "",
   age: "",
   city: "",
-  program: "5-Week Weekly (1 session a week)",
+  program: PROGRAM_OPTIONS.weekly,
   heard: "",
   reason: "",
   guardian: "",
@@ -35,8 +42,8 @@ function validate(f) {
   return errors;
 }
 
-export function ApplyForm() {
-  const [form, setForm] = useState(empty);
+export function ApplyForm({ initialProgram }) {
+  const [form, setForm] = useState(() => ({ ...empty, program: PROGRAM_OPTIONS[initialProgram] ?? empty.program }));
   const [errors, setErrors] = useState({});
   const [sent, setSent] = useState(false);
   const minor = Number(form.age) >= 14 && Number(form.age) < 18;
@@ -110,8 +117,9 @@ export function ApplyForm() {
         </Field>
         <Field label="Program">
           <select className={inputClass} value={form.program} onChange={(e) => set("program", e.target.value)}>
-            <option>5-Week Weekly (1 session a week)</option>
-            <option>5-Day Intensive (1 hour a day)</option>
+            {Object.values(PROGRAM_OPTIONS).map((o) => (
+              <option key={o}>{o}</option>
+            ))}
           </select>
         </Field>
       </div>
