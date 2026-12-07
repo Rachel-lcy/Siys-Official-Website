@@ -7,6 +7,20 @@ import { StickyNav } from "@/components/StickyNav";
 import { IconArrow } from "@/components/Icons";
 import siysIconLight from "@/assets/brand/siys-icon-light.png";
 import communityGroup from "@/assets/photos/community-group.webp";
+import pBrandon from "@/assets/people/brandon-pentz.webp";
+import pCrystal from "@/assets/people/crystal-brown.webp";
+import pValentina from "@/assets/people/valentina-fenton.webp";
+import pPriscilla from "@/assets/people/priscilla-cherry.webp";
+import pTim from "@/assets/people/tim-lipp.webp";
+import pJacqueline from "@/assets/people/jacqueline-musabende.webp";
+import pOlabode from "@/assets/people/olabode-adegbayike.webp";
+import pDave from "@/assets/people/dave-cree.webp";
+import pAnthony from "@/assets/people/anthony-cameron.webp";
+import pNatheer from "@/assets/people/natheer-hay.webp";
+import pTracy from "@/assets/people/tracy-borreson.webp";
+import pTeigan from "@/assets/people/teigan-kopec.webp";
+import pAbdul from "@/assets/people/abdul-basit-ahmed.webp";
+import pShirley from "@/assets/people/shirley-steinberg.webp";
 
 export const metadata = {
   title: "About us | SIYS",
@@ -62,25 +76,36 @@ const audiences = [
   "Young community builders",
 ];
 
-// No photos yet: initials are shown instead. Add LinkedIn URLs to `linkedin` when SIYS shares them.
-const team = [
-  { name: "Brandon Pentz", role: "Impact and Evaluation Director" },
-  { name: "Crystal Brown", role: "Program Coordinator" },
-  { name: "Valentina Fenton", role: "Facilitator" },
-  { name: "Priscilla Cherry", role: "Facilitator" },
-  { name: "Tim Lipp", role: "Facilitator" },
+// Add LinkedIn URLs to `linkedin` when SIYS shares them; a small "in" button appears automatically.
+
+// What the "questions before you apply" banner lists. It points to SIYS, not one person,
+// so it stays correct if the team changes.
+const CONTACT_EMAIL = "info@siys.ca";
+const askTopics = ["Dates and location", "Which format fits you", "Questions from parents", "Getting to sessions"];
+
+// Photo tiles. `ask` = what a student can ask this person about (shown as a sticker on the photo).
+const crew = [
+  { name: "Crystal Brown", role: "Program Coordinator", photo: pCrystal, ask: "Ask me about signing up", tone: "bg-sky", tilt: "rotate-1", zoom: "scale-[1.3]" },
+  { name: "Valentina Fenton", role: "Youth Workshop Specialist", photo: pValentina, ask: "Ask me about workshops", tone: "bg-lilac", tilt: "-rotate-2" },
+  { name: "Priscilla Cherry", role: "Entrepreneurship and Skills Coach", photo: pPriscilla, ask: "Ask me about your idea", tone: "bg-peach", tilt: "rotate-2" },
+  { name: "Tim Lipp", role: "Youth Leadership and Public Speaking", photo: pTim, ask: "Ask me about pitching", tone: "bg-lilac", tilt: "-rotate-1" },
+  { name: "Brandon Pentz", role: "Director of Impact and Evaluation", photo: pBrandon, ask: "I measure what works", tone: "bg-lime", tilt: "rotate-2" },
+];
+
+// Chair and Vice Chair get the larger cards; everyone else is in the compact grid
+const boardLeads = [
+  { name: "Dr. Jacqueline Musabende", role: "Chair", focus: "Higher education and global business strategy", photo: pJacqueline },
+  { name: "Olabode (Samuel) Adegbayike", role: "Vice Chair", focus: "Enterprise risk and financial governance", photo: pOlabode },
 ];
 
 const board = [
-  "Dr. Jacqueline Musabende",
-  "Olabode (Samuel) Adegbayike",
-  "Dave Cree",
-  "Teigan Kopec",
-  "Anthony G. Cameron",
-  "Tracy Borreson",
-  "Abdul Basit Ahmed",
-  "Natheer Hay",
-  "Dr. Shirley Steinberg",
+  { name: "Dave Cree", role: "Head of Strategy", focus: "Community engagement and strategic alliances", photo: pDave },
+  { name: "Tracy Borreson", role: "Head of HR", focus: "Brand strategy and authentic marketing", photo: pTracy },
+  { name: "Anthony G. Cameron", role: "Secretary", focus: "Legal advisory and corporate governance", photo: pAnthony },
+  { name: "Natheer Hay", role: "Treasurer", focus: "Civic leadership and philanthropic development", photo: pNatheer },
+  { name: "Teigan Kopec", role: "Director", photo: pTeigan },
+  { name: "Abdul Basit Ahmed", role: "Director", photo: pAbdul },
+  { name: "Dr. Shirley Steinberg", role: "Director", photo: pShirley },
 ];
 
 const communityReport = {
@@ -107,15 +132,19 @@ function hasFile(publicPath) {
   return fs.existsSync(path.join(process.cwd(), "public", publicPath));
 }
 
-function initials(name) {
-  return name
-    .replace(/^Dr\.\s*/, "")
-    .replace(/\(.*?\)\s*/, "")
-    .split(" ")
-    .filter(Boolean)
-    .map((w) => w[0])
-    .slice(0, 2)
-    .join("");
+function LinkedIn({ href, name, light = false }) {
+  if (!href) return null;
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={`${name} on LinkedIn`}
+      className={`grid h-8 w-8 place-items-center rounded-full text-xs font-black ${light ? "bg-white/15 text-white hover:bg-white/25" : "bg-ink text-white hover:bg-purple"}`}
+    >
+      in
+    </a>
+  );
 }
 
 function SectionHead({ eyebrow, bold, italic, children }) {
@@ -324,33 +353,98 @@ export default function AboutPage() {
             A small team of contractors and a volunteer board, each bringing their own expertise and lived experience.
           </SectionHead>
 
-          <h3 className="mt-10 text-xs font-bold uppercase tracking-wider text-ink-soft">Program team</h3>
-          <ul className="mt-4 grid grid-cols-2 gap-3 lg:grid-cols-5">
-            {team.map((p) => (
-              <li key={p.name} className="rounded-[24px] bg-white p-5">
-                <span aria-hidden="true" className="grid h-14 w-14 place-items-center rounded-full bg-lilac text-lg font-black text-purple-deep">
-                  {initials(p.name)}
-                </span>
-                <p className="mt-4 font-bold">{p.name}</p>
-                <p className="text-sm text-ink-soft">{p.role}</p>
-              </li>
-            ))}
-          </ul>
+          {/* THE TEAM: bento grid. Who youth actually meet comes first. */}
+          <div className="mt-12 flex flex-wrap items-end justify-between gap-4">
+            <h3 className="text-2xl font-black md:text-3xl">The crew you&rsquo;ll meet</h3>
+            <p className="text-sm text-ink-soft">Facilitators and staff who run every cohort</p>
+          </div>
 
-          <h3 className="mt-12 text-xs font-bold uppercase tracking-wider text-ink-soft">Board of directors</h3>
-          <ul className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {board.map((name) => (
-              <li key={name} className="flex items-center gap-4 rounded-[20px] bg-white p-4">
-                <span aria-hidden="true" className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-sky text-sm font-black">
-                  {initials(name)}
-                </span>
-                <div>
-                  <p className="font-bold">{name}</p>
-                  <p className="text-xs text-ink-soft">Board member</p>
+          {/* Everyone the same size: the team works as equals */}
+          <ul className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+            {crew.map((p) => (
+              <li key={p.name} className={`group relative overflow-hidden rounded-[28px] ${p.tone}`}>
+                <div className="relative aspect-[4/5] overflow-hidden">
+                  <Image src={p.photo} alt={`Portrait of ${p.name}`} placeholder="blur" sizes="(min-width: 1024px) 18vw, (min-width: 640px) 30vw, 50vw" className={`object-cover transition-transform duration-500 group-hover:scale-105 ${p.zoom ?? ""}`} fill />
+                  <span className={`absolute left-3 top-3 max-w-[85%] rounded-2xl bg-white px-3 py-1.5 text-[11px] font-bold leading-tight shadow-lg md:text-xs ${p.tilt}`}>
+                    {p.ask}
+                  </span>
+                </div>
+                <div className="flex items-start justify-between gap-2 p-4">
+                  <div>
+                    <p className="font-black leading-tight md:text-lg">{p.name}</p>
+                    <p className="mt-0.5 text-xs text-ink-soft md:text-sm">{p.role}</p>
+                  </div>
+                  <LinkedIn href={p.linkedin} name={p.name} />
                 </div>
               </li>
             ))}
           </ul>
+
+          {/* Questions banner: points to SIYS, not one person */}
+          <div className="mt-3 grid gap-6 rounded-[28px] bg-white p-6 md:grid-cols-[1fr_auto] md:items-center md:p-8">
+            <div>
+              <p className="headline text-2xl md:text-3xl">
+                Questions before <span className="headline-italic text-purple">you apply?</span>
+              </p>
+              <ul className="mt-4 flex flex-wrap gap-2">
+                {askTopics.map((t) => (
+                  <li key={t} className="flex items-center gap-2 rounded-full bg-mist px-3 py-1.5 text-sm">
+                    <span aria-hidden="true" className="grid h-4 w-4 place-items-center rounded-full bg-lime text-[9px] text-ink">✓</span>
+                    {t}
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div className="flex flex-wrap gap-3">
+              <a href={`mailto:${CONTACT_EMAIL}?subject=Question%20about%20SIYS%20programs`} className="inline-flex items-center gap-2 rounded-full bg-purple px-6 py-3 text-sm font-bold text-white hover:bg-purple-deep">
+                Ask our team <IconArrow />
+              </a>
+              <Link href="/apply" className="rounded-full border border-ink/20 px-6 py-3 text-sm font-bold hover:bg-mist">
+                Apply free
+              </Link>
+            </div>
+          </div>
+
+          {/* BOARD: dark panel, quieter. Matters most to partners and funders. */}
+          <div className="mt-16 rounded-[28px] bg-ink p-6 text-white md:p-10">
+            <div className="flex flex-wrap items-end justify-between gap-4">
+              <div>
+                <p className="text-xs font-bold uppercase tracking-wider text-spark">Governance</p>
+                <h3 className="mt-2 text-3xl md:text-4xl">
+                  <span className="headline">Board of </span>
+                  <span className="headline-italic">directors</span>
+                </h3>
+              </div>
+              <p className="max-w-sm text-sm text-white/70">
+                Volunteers from academia, finance, law and community development who keep SIYS accountable.
+              </p>
+            </div>
+
+            <ul className="mt-8 grid gap-3 md:grid-cols-2">
+              {boardLeads.map((p) => (
+                <li key={p.name} className="flex items-center gap-5 rounded-[24px] bg-white/10 p-4 md:p-5">
+                  <Image src={p.photo} alt={`Portrait of ${p.name}`} placeholder="blur" sizes="112px" className="h-20 w-20 shrink-0 rounded-[20px] object-cover md:h-24 md:w-24" />
+                  <div className="min-w-0 flex-1">
+                    <p className="text-xs font-bold uppercase tracking-wider text-spark">{p.role}</p>
+                    <p className="mt-1 text-lg font-black leading-tight">{p.name}</p>
+                    <p className="mt-1 text-sm text-white/65">{p.focus}</p>
+                  </div>
+                  <LinkedIn href={p.linkedin} name={p.name} light />
+                </li>
+              ))}
+            </ul>
+
+            <ul className="mt-3 grid grid-cols-2 gap-x-3 gap-y-6 rounded-[24px] border border-white/10 p-5 sm:grid-cols-3 lg:grid-cols-7">
+              {board.map((p) => (
+                <li key={p.name} className="text-center">
+                  <Image src={p.photo} alt={`Portrait of ${p.name}`} placeholder="blur" sizes="96px" className="mx-auto h-20 w-20 rounded-full object-cover" />
+                  <p className="mt-3 text-sm font-bold leading-tight">{p.name}</p>
+                  <p className="mt-1 text-xs text-spark">{p.role}</p>
+                  {p.focus && <p className="mt-1 hidden text-xs text-white/55 sm:block">{p.focus}</p>}
+                </li>
+              ))}
+            </ul>
+          </div>
 
           <div className="mt-8 flex flex-wrap items-center justify-between gap-4 rounded-[24px] bg-lilac p-6">
             <p className="font-bold">Want to share your skills with Alberta&rsquo;s next young founders?</p>
