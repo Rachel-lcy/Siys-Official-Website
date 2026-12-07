@@ -8,6 +8,11 @@ import { NEXT_COHORT, cohortStartLabel } from "@/lib/program";
 import dreamImage from "@/assets/program/dream.webp";
 import buildImage from "@/assets/program/build.webp";
 import sessionImage from "@/assets/program/dpb-session.webp";
+import week1 from "@/assets/program/weeks/week-1.webp";
+import week2 from "@/assets/program/weeks/week-2.webp";
+import week3 from "@/assets/program/weeks/week-3.webp";
+import week4 from "@/assets/program/weeks/week-4.webp";
+import week5 from "@/assets/program/weeks/week-5.webp";
 import mentorSession from "@/assets/photos/mentor-session.webp";
 
 export const metadata = {
@@ -32,8 +37,17 @@ const audience = [
   { title: "No idea needed yet", text: "You don't need a business plan or any experience. Week 1 starts with you, not your idea.", tone: "bg-peach" },
 ];
 
-// Background colour for each stage of the journey
+// Stage colour, used for the tag and the "You leave with" box
 const stageTone = { "Dream it": "bg-lilac", "Plan it": "bg-sky", "Build it": "bg-peach" };
+
+// One real SIYS photo per week (shown behind each card)
+const weekPhotos = {
+  1: { src: week1, alt: "A mentor talking with youth around a table", position: "object-center" },
+  2: { src: week2, alt: "Founder Moose Abdel high-fiving a participant", position: "object-[center_30%]" },
+  3: { src: week3, alt: "Youth working on laptops during a SIYS session", position: "object-center" },
+  4: { src: week4, alt: "A SIYS cohort smiling together", position: "object-[center_40%]" },
+  5: { src: week5, alt: "Graduates holding certificates at the ceremony", position: "object-center" },
+};
 
 const formats = [
   {
@@ -207,21 +221,40 @@ export default function DreamPlanBuildPage() {
             <p className="max-w-sm text-ink-soft">Each week ends with something real you can keep. Here&rsquo;s what you walk away with.</p>
           </div>
 
-          <ol className="mt-10 grid gap-3 md:grid-cols-5">
-            {units.map((u) => (
-              <li key={u.id} className={`flex flex-col rounded-[24px] p-5 ${stageTone[u.stage]}`}>
-                <div className="flex items-center justify-between text-xs font-bold uppercase tracking-wider">
-                  <span>Week {u.week}</span>
-                  <span className="rounded-full bg-white/70 px-2.5 py-1">{u.stage}</span>
-                </div>
-                <h3 className="headline mt-6 text-2xl">{u.title}</h3>
-                <p className="mt-2 flex-1 text-sm leading-relaxed text-ink-soft">{u.summary}</p>
-                <p className="mt-5 rounded-2xl bg-white px-3 py-2.5 text-sm">
-                  <span className="block text-xs text-ink-soft">You leave with</span>
-                  <span className="font-bold">{u.outcome}</span>
-                </p>
-              </li>
-            ))}
+          <ol className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+            {units.map((u) => {
+              const photo = weekPhotos[u.week];
+              return (
+                <li key={u.id} className={`group flex flex-col overflow-hidden rounded-[24px] ${stageTone[u.stage]}`}>
+                  {/* Photo on top, bright and un-darkened */}
+                  <div className="relative aspect-[4/3] overflow-hidden bg-ink">
+                    {photo && (
+                      <Image
+                        src={photo.src}
+                        alt={photo.alt}
+                        fill
+                        sizes="(min-width: 1024px) 20vw, (min-width: 640px) 50vw, 100vw"
+                        className={`object-cover transition-transform duration-500 group-hover:scale-105 ${photo.position}`}
+                      />
+                    )}
+                    <span className="absolute left-3 top-3 rounded-full bg-white/90 px-2.5 py-1 text-xs font-bold uppercase tracking-wider text-ink">
+                      Week {u.week}
+                    </span>
+                  </div>
+
+                  {/* Stage colour block with the text */}
+                  <div className="flex flex-1 flex-col p-5">
+                    <span className="self-start rounded-full bg-white/70 px-2.5 py-1 text-xs font-bold uppercase tracking-wider">{u.stage}</span>
+                    <h3 className="headline mt-4 text-2xl">{u.title}</h3>
+                    <p className="mt-2 flex-1 text-sm leading-relaxed text-ink-soft">{u.summary}</p>
+                    <p className="mt-5 rounded-2xl bg-white px-3 py-2.5 text-sm">
+                      <span className="block text-xs text-ink-soft">You leave with</span>
+                      <span className="font-bold">{u.outcome}</span>
+                    </p>
+                  </div>
+                </li>
+              );
+            })}
           </ol>
         </section>
 
