@@ -24,13 +24,15 @@ export function Logo({ variant = "compact" }) {
   );
 }
 
+export const NAV_LINKS = [
+  { href: "/#program", label: "Programs" },
+  { href: "/#stories", label: "Stories" },
+  { href: "/#why", label: "About us" },
+  { href: "/#get-involved", label: "Get involved" },
+];
+
 export function Nav({ divider = true }) {
-  const links = [
-    { href: "/#program", label: "Programs" },
-    { href: "/#stories", label: "Stories" },
-    { href: "/#why", label: "About us" },
-    { href: "/#get-involved", label: "Get involved" },
-  ];
+  const links = NAV_LINKS;
   return (
     <header
       className={`relative flex items-center justify-between gap-6 px-6 py-5 md:px-10 md:py-6 ${
@@ -54,7 +56,7 @@ export function Nav({ divider = true }) {
           href="/apply"
           className="whitespace-nowrap rounded-full bg-purple px-4 py-2 text-sm font-bold text-white hover:bg-purple-deep max-[389px]:hidden sm:px-5"
         >
-          Apply now
+          Apply free
         </Link>
         <MobileMenu links={links} />
       </div>

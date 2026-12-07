@@ -1,19 +1,14 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Nav } from "./Shared";
+import { NAV_LINKS, Nav } from "./Shared";
+import { StickyNav } from "./StickyNav";
+import { NEXT_COHORT, cohortStartLabel } from "@/lib/program";
 import { IconArrow } from "./Icons";
 import highFiveImage from "@/assets/photos/mentor-high-five.webp";
 import groupImage from "@/assets/photos/youth-group.webp";
 import dreamImage from "@/assets/program/dream.webp";
 import planImage from "@/assets/program/plan.webp";
 import buildImage from "@/assets/program/build.webp";
-
-// "I want to..." chips. Each one opens the application form with that goal attached.
-const goals = [
-  { label: "Start a business", value: "business" },
-  { label: "Find a mentor", value: "mentor" },
-  { label: "Build confidence", value: "confidence" },
-];
 
 // Impact numbers (650+, 450+, 45+, 98%) live in the impact section right below the hero.
 const RATING = "4.9"; // Google rating: confirm with SIYS
@@ -29,6 +24,7 @@ export function Hero() {
 
       <div className="relative">
         <Nav />
+        <StickyNav links={NAV_LINKS} />
 
         <section className="grid items-center gap-12 px-6 pb-12 pt-8 md:px-10 md:pb-16 lg:grid-cols-[1.05fr_1fr] lg:gap-10 lg:pt-12">
           {/* Left: what SIYS is, in 3 seconds */}
@@ -36,7 +32,7 @@ export function Hero() {
             <p className="inline-flex flex-wrap items-center gap-x-2 gap-y-1 rounded-full bg-ink px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-white">
               <span className="h-2 w-2 rounded-full bg-spark" /> Free
               <span className="text-white/40">·</span> Youth 14 to 25
-              <span className="text-white/40">·</span> Calgary
+              <span className="text-white/40">·</span> Alberta
             </p>
 
             <h1 className="mt-6 text-[3.2rem] sm:text-7xl lg:text-[4.4rem] xl:text-[5.2rem]">
@@ -47,35 +43,39 @@ export function Hero() {
             </h1>
 
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-ink-soft">
-              A <strong className="font-bold text-ink">free 5-week entrepreneurship program</strong> for BIPOC,
-              newcomer and underserved youth. Go from an idea to a pitch, with a mentor beside you the whole way.
+              A <strong className="font-bold text-ink">free entrepreneurship program</strong> for BIPOC, newcomer and
+              underserved youth. Turn your idea into a real pitch in 5 weeks, with a mentor beside you the whole way.
             </p>
 
-            {/* Goal chips */}
-            <div className="mt-7">
-              <p className="text-sm font-bold">I want to…</p>
-              <ul className="mt-3 flex flex-wrap gap-2">
-                {goals.map((g) => (
-                  <li key={g.value}>
-                    <Link
-                      href={`/apply?goal=${g.value}`}
-                      className="inline-flex items-center gap-2 rounded-full border border-ink/15 bg-white px-4 py-2 text-sm font-medium transition-colors hover:border-purple hover:bg-lilac"
-                    >
-                      {g.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
+            {/* Next cohort: a real date gives people a reason to act now instead of "later" */}
+            <p className="mt-7 inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-sm shadow-sm">
+              <span className="relative flex h-2.5 w-2.5">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#4ade80] opacity-60 motion-reduce:hidden" />
+                <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-[#22c55e]" />
+              </span>
+              <span>
+                Applications open · <b>{NEXT_COHORT.name} starts {cohortStartLabel()}</b>
+              </span>
+            </p>
 
-            {/* Main action + social proof */}
-            <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
+            {/* One main action, one low-pressure option for people who aren't ready yet */}
+            <div className="mt-6 flex flex-wrap items-center gap-3">
               <Link
                 href="/apply"
                 className="inline-flex items-center gap-3 rounded-full bg-spark px-8 py-4 text-base font-bold text-ink shadow-[0_14px_30px_-14px_rgba(255,200,61,0.9)] transition-colors hover:bg-ink hover:text-white"
               >
-                Apply now <IconArrow />
+                Apply free <IconArrow />
               </Link>
+              <Link
+                href="/#program"
+                className="inline-flex items-center gap-2 rounded-full border border-ink/15 bg-white/60 px-6 py-4 text-base font-medium hover:border-ink"
+              >
+                See how it works <span aria-hidden="true">↓</span>
+              </Link>
+            </div>
+
+            {/* Reassurance right under the buttons */}
+            <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
               <div className="flex items-center gap-3">
                 <div className="flex">
                   {[dreamImage, planImage, buildImage].map((img, i) => (
@@ -83,23 +83,28 @@ export function Hero() {
                       key={i}
                       src={img}
                       alt=""
-                      width={40}
-                      height={40}
-                      className="-ml-2.5 h-10 w-10 rounded-full border-2 border-paper object-cover first:ml-0"
+                      width={36}
+                      height={36}
+                      className="-ml-2.5 h-9 w-9 rounded-full border-2 border-paper object-cover first:ml-0"
                     />
                   ))}
                 </div>
                 <p className="text-sm leading-tight">
-                  <span className="font-black">No experience needed</span>
-                  <br />
-                  <span className="text-ink-soft">Just bring your idea</span>
+                  <span className="font-bold">650+ youth</span> have started here
                 </p>
               </div>
+              <ul className="flex flex-wrap gap-x-4 gap-y-1 text-sm text-ink-soft">
+                <li>✓ No experience needed</li>
+                <li>✓ 2-minute application</li>
+              </ul>
             </div>
 
-            <Link href="/#get-involved" className="mt-6 inline-block text-sm font-medium underline underline-offset-4 hover:text-purple-deep">
-              Mentor or support youth instead
-            </Link>
+            <p className="mt-6 text-sm text-ink-soft">
+              Want to mentor, volunteer or donate?{" "}
+              <Link href="/#get-involved" className="font-medium text-ink underline underline-offset-4 hover:text-purple-deep">
+                Get involved
+              </Link>
+            </p>
           </div>
 
           {/* Right: real photo mosaic with floating proof cards */}
